@@ -1,0 +1,45 @@
+import { useInView } from 'react-intersection-observer';
+import CountUp from 'react-countup';
+
+export default function MetricsBar() {
+  const { ref, inView } = useInView({
+    triggerOnce: true,
+    threshold: 0.5,
+  });
+
+  const metrics = [
+    { num: 15, suffix: '+', label: 'AI Products', sublabel: 'Shipped' },
+    { num: 5, suffix: '+', label: 'Years', sublabel: 'Building AI' },
+    { num: 7, suffix: '', label: 'Team Size', sublabel: 'Engineers' },
+    { num: 6, suffix: '+', label: 'Enterprise', sublabel: 'Clients' },
+    { num: 26, suffix: '', label: 'Camera', sublabel: 'Feeds at 30FPS' },
+  ];
+
+  return (
+    <section className="w-full py-12 border-y border-border-subtle bg-bg-elevated/50 backdrop-blur-md relative z-20">
+      <div className="max-w-[1400px] mx-auto px-5 md:px-10">
+        <div
+          ref={ref}
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-0 divide-y lg:divide-y-0 lg:divide-x divide-border-subtle"
+        >
+          {metrics.map((metric, i) => (
+            <div key={i} className="flex flex-col items-center justify-center text-center pt-8 lg:pt-0 first:pt-0">
+              <div className="font-display text-4xl md:text-5xl font-bold text-accent mb-2">
+                {inView ? (
+                  <CountUp end={metric.num} duration={2.5} useEasing />
+                ) : (
+                  '0'
+                )}
+                {metric.suffix}
+              </div>
+              <div className="font-sans text-[0.8125rem] text-text-tertiary uppercase tracking-wider">
+                <span className="block">{metric.label}</span>
+                <span className="block">{metric.sublabel}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

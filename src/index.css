@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg-void: var(--bg-void);
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-surface: var(--bg-surface);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-active: var(--border-active);
+
+  --color-accent: var(--accent);
+  --color-accent-glow: var(--accent-glow);
+  --color-accent-dim: var(--accent-dim);
+
+  --color-amber: var(--amber);
+  --color-rose: var(--rose);
+  --color-blue: var(--blue);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-accent: var(--text-accent);
+
+  --color-status-live: var(--status-live);
+  --color-status-dev: var(--status-dev);
+  --color-status-pulse: var(--status-pulse);
+
+  --font-display: "Clash Display", sans-serif;
+  --font-sans: "Satoshi", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --shadow-glow-sm: var(--glow-sm);
+  --shadow-glow-md: var(--glow-md);
+  --shadow-glow-lg: var(--glow-lg);
+}
+
+:root {
+  /* ═══ FOUNDATION ═══ */
+  --bg-void:         #050810;     /* Deepest layer — page edges, modals */
+  --bg-primary:      #0A0E1A;     /* Main canvas */
+  --bg-elevated:     #111827;     /* Cards, surfaces */
+  --bg-surface:      #1A2035;     /* Interactive surfaces, hovers */
+  --border-subtle:   #1E293B;     /* Barely visible borders */
+  --border-active:   #334155;     /* Focus/active borders */
+
+  /* ═══ ACCENT — Luminous Emerald (NOT teal, NOT cyan) ═══ */
+  --accent:          #06D6A0;     /* Primary accent */
+  --accent-glow:     #00FFB3;     /* Glow/emission state */
+  --accent-dim:      #059669;     /* Muted accent (tags, subtle elements) */
+  
+  /* ═══ SECONDARY ACCENTS ═══ */
+  --amber:           #F59E0B;     /* Status: in-development, highlights */
+  --rose:            #F43F5E;     /* Alerts, special emphasis */
+  --blue:            #3B82F6;     /* Links, info states */
+  
+  /* ═══ TEXT ═══ */
+  --text-primary:    #F1F5F9;     /* Main text — warm white */
+  --text-secondary:  #94A3B8;     /* Body text, descriptions */
+  --text-tertiary:   #64748B;     /* Labels, captions, metadata */
+  --text-accent:     #06D6A0;     /* Accent-colored text */
+  
+  /* ═══ STATUS ═══ */
+  --status-live:     #22C55E;     /* Green: completed/live */
+  --status-dev:      #F59E0B;     /* Amber: in development */
+  --status-pulse:    #06D6A0;     /* Pulsing current indicator */
+  
+  /* ═══ EFFECTS ═══ */
+  --glow-sm:  0 0 20px rgba(6, 214, 160, 0.15);
+  --glow-md:  0 0 40px rgba(6, 214, 160, 0.2);
+  --glow-lg:  0 0 80px rgba(6, 214, 160, 0.25);
+  --glass:    rgba(17, 24, 39, 0.6);
+  --glass-border: rgba(30, 41, 59, 0.5);
+
+  /* Fluid typography */
+  --text-hero:     clamp(3rem, 8vw, 6.5rem);
+  --text-display:  clamp(2.25rem, 5vw, 4rem);
+  --text-heading:  clamp(1.5rem, 3vw, 2.25rem);
+  --text-title:    clamp(1.125rem, 2vw, 1.5rem);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* CSS noise texture — subtle film grain */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+}
+
+.glow-orb {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(6,214,160,0.12) 0%, transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+/* Hide scrollbar for horizontal scroll areas */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+.animate-marquee {
+  animation: marquee 60s linear infinite;
+}
+.animate-marquee-reverse {
+  animation: marquee-reverse 60s linear infinite;
+}
+
