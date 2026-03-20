@@ -16,8 +16,10 @@ export default function Navbar() {
 
   const navLinks = [
     { name: 'About', href: '#about' },
+    { name: 'Skills', href: '#skills' },
     { name: 'Products', href: '#products' },
     { name: 'Experience', href: '#experience' },
+    { name: 'Publications', href: '#publications' },
     { name: 'Blog', href: '#blog' },
   ];
 

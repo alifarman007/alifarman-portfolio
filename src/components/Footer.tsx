@@ -20,7 +20,7 @@ export default function Footer() {
           <div className="md:col-span-3 lg:col-span-2 lg:col-start-7">
             <h4 className="font-mono text-[0.75rem] text-text-tertiary uppercase tracking-widest mb-6">Navigate</h4>
             <ul className="space-y-4">
-              {['About', 'Products', 'Experience', 'Publications', 'Blog', 'Contact'].map((item) => (
+              {['About', 'Skills', 'Products', 'Experience', 'Publications', 'Blog', 'Contact'].map((item) => (
                 <li key={item}>
                   <a href={`#${item.toLowerCase()}`} className="font-sans text-[0.875rem] text-text-secondary hover:text-accent transition-colors">
                     {item}
