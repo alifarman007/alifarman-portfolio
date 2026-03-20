@@ -1,24 +1,13 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Mail, MapPin, Github, Linkedin, CheckCircle } from 'lucide-react';
+import { Mail, MapPin, Github, Linkedin } from 'lucide-react';
 
 export default function Contact() {
   const { ref, inView } = useInView({
     triggerOnce: true,
     threshold: 0.2,
   });
-
-  const [formState, setFormState] = useState<'idle' | 'submitting' | 'success'>('idle');
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setFormState('submitting');
-    // Simulate API call
-    setTimeout(() => {
-      setFormState('success');
-    }, 1500);
-  };
 
   return (
     <section id="contact" className="py-24 md:py-32 relative z-10 bg-bg-void/50 border-t border-border-subtle">
@@ -63,7 +52,7 @@ export default function Contact() {
               <div className="space-y-4 pt-4">
                 <div className="flex items-center gap-4 text-text-primary">
                   <Mail className="text-accent" size={20} />
-                  <a href="mailto:alifarman.3023@gmail.com" className="hover:text-accent transition-colors">alifarman.3023@gmail.com</a>
+                  <a href="mailto:alifarman.3027@gmail.com" className="hover:text-accent transition-colors">alifarman.3027@gmail.com</a>
                 </div>
                 <div className="flex items-center gap-4 text-text-primary">
                   <MapPin className="text-accent" size={20} />
@@ -92,111 +81,39 @@ export default function Contact() {
             </motion.div>
           </div>
 
-          {/* Right Column - Form */}
+          {/* Right Column - Direct Contact */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="lg:col-span-1"
+            className="lg:col-span-1 flex flex-col justify-center"
           >
-            <form onSubmit={handleSubmit} className="glass-card p-8 md:p-10 space-y-8">
+            <div className="glass-card p-8 md:p-12 space-y-8">
+              <h3 className="font-display text-2xl text-text-primary mb-2">Reach out directly</h3>
+              <p className="font-sans text-text-secondary mb-8">
+                I prefer direct emails over contact forms. Feel free to drop me a line about your project, and I'll get back to you within 24 hours.
+              </p>
               
-              <div className="relative group">
-                <input
-                  type="text"
-                  id="name"
-                  required
-                  className="w-full bg-transparent border-b border-border-subtle py-3 text-text-primary font-sans focus:outline-none focus:border-accent transition-colors peer placeholder-transparent"
-                  placeholder="Your Name"
-                />
-                <label
-                  htmlFor="name"
-                  className="absolute left-0 top-3 text-text-tertiary font-sans text-[1rem] transition-all peer-focus:-top-3.5 peer-focus:text-[0.75rem] peer-focus:text-accent peer-valid:-top-3.5 peer-valid:text-[0.75rem] peer-valid:text-text-secondary cursor-text"
-                >
-                  Your Name
-                </label>
-              </div>
-
-              <div className="relative group">
-                <input
-                  type="email"
-                  id="email"
-                  required
-                  className="w-full bg-transparent border-b border-border-subtle py-3 text-text-primary font-sans focus:outline-none focus:border-accent transition-colors peer placeholder-transparent"
-                  placeholder="Email"
-                />
-                <label
-                  htmlFor="email"
-                  className="absolute left-0 top-3 text-text-tertiary font-sans text-[1rem] transition-all peer-focus:-top-3.5 peer-focus:text-[0.75rem] peer-focus:text-accent peer-valid:-top-3.5 peer-valid:text-[0.75rem] peer-valid:text-text-secondary cursor-text"
-                >
-                  Email
-                </label>
-              </div>
-
-              <div className="relative group">
-                <select
-                  id="interest"
-                  required
-                  className="w-full bg-transparent border-b border-border-subtle py-3 text-text-primary font-sans focus:outline-none focus:border-accent transition-colors appearance-none cursor-pointer"
-                  defaultValue=""
-                >
-                  <option value="" disabled className="bg-bg-elevated text-text-tertiary">I'm looking for...</option>
-                  <option value="consulting" className="bg-bg-elevated">AI/ML Consulting</option>
-                  <option value="development" className="bg-bg-elevated">Custom AI Product Development</option>
-                  <option value="fulltime" className="bg-bg-elevated">Full-Time Opportunity</option>
-                  <option value="research" className="bg-bg-elevated">Research Collaboration</option>
-                  <option value="speaking" className="bg-bg-elevated">Speaking / Workshop</option>
-                  <option value="other" className="bg-bg-elevated">Other</option>
-                </select>
-                <div className="absolute right-0 top-4 pointer-events-none text-text-tertiary">
-                  <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </div>
-              </div>
-
-              <div className="relative group pt-2">
-                <textarea
-                  id="message"
-                  required
-                  rows={4}
-                  className="w-full bg-transparent border-b border-border-subtle py-3 text-text-primary font-sans focus:outline-none focus:border-accent transition-colors peer placeholder-transparent resize-none"
-                  placeholder="Tell me about your project"
-                ></textarea>
-                <label
-                  htmlFor="message"
-                  className="absolute left-0 top-5 text-text-tertiary font-sans text-[1rem] transition-all peer-focus:-top-2 peer-focus:text-[0.75rem] peer-focus:text-accent peer-valid:-top-2 peer-valid:text-[0.75rem] peer-valid:text-text-secondary cursor-text"
-                >
-                  Tell me about your project
-                </label>
-              </div>
-
-              <button
-                type="submit"
-                disabled={formState !== 'idle'}
-                className={`w-full h-14 rounded-xl font-sans font-medium text-[1rem] flex items-center justify-center gap-2 transition-all duration-300 ${
-                  formState === 'success'
-                    ? 'bg-status-live text-white'
-                    : 'bg-accent text-white hover:bg-accent-glow hover:shadow-glow-md'
-                }`}
+              <a
+                href="mailto:alifarman.3027@gmail.com"
+                className="w-full h-14 rounded-xl font-sans font-medium text-[1rem] flex items-center justify-center gap-2 transition-all duration-300 bg-accent text-white hover:bg-accent-glow hover:shadow-glow-md"
               >
-                {formState === 'idle' && (
-                  <>
-                    <span className="w-2 h-2 rounded-full bg-white"></span>
-                    Send Message
-                  </>
-                )}
-                {formState === 'submitting' && (
-                  <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                )}
-                {formState === 'success' && (
-                  <>
-                    <CheckCircle size={20} />
-                    Message sent! I'll reply within 24 hours.
-                  </>
-                )}
-              </button>
-            </form>
+                <Mail size={20} />
+                Send an Email
+              </a>
+
+              <div className="pt-6 border-t border-border-subtle flex flex-col gap-4">
+                <a
+                  href="https://linkedin.com/in/alifarman07"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full h-14 rounded-xl font-sans font-medium text-[1rem] flex items-center justify-center gap-2 transition-all duration-300 bg-bg-elevated text-text-primary hover:bg-bg-elevated/80 border border-border-subtle"
+                >
+                  <Linkedin size={20} />
+                  Connect on LinkedIn
+                </a>
+              </div>
+            </div>
           </motion.div>
 
         </div>

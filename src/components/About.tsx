@@ -84,14 +84,14 @@ export default function About() {
             </motion.div>
 
             {/* Floating Detail Cards */}
-            <div className="absolute -left-4 md:-left-12 top-1/2 -translate-y-1/2 flex flex-col gap-4">
+            <div className="relative mt-8 md:absolute md:-left-12 md:top-1/2 md:-translate-y-1/2 flex flex-col gap-4 z-10">
               {details.map((detail, i) => (
                 <motion.div
                   key={i}
                   initial={{ opacity: 0, x: 20 }}
                   animate={inView ? { opacity: 1, x: 0 } : {}}
                   transition={{ duration: 0.4, delay: 0.5 + i * 0.05 }}
-                  className="glass-card px-4 py-3 flex items-center gap-3 hover:-translate-y-1 hover:border-accent/40 transition-all duration-300 shadow-lg"
+                  className="glass-card px-4 py-3 flex items-center gap-3 hover:-translate-y-1 hover:border-accent/40 transition-all duration-300 shadow-lg w-max mx-auto md:mx-0"
                 >
                   <div className="text-accent">{detail.icon}</div>
                   <div className="font-sans text-[0.875rem] text-text-primary leading-tight">

@@ -44,7 +44,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="mailto:alifarman.3023@gmail.com" className="font-sans text-[0.875rem] text-text-secondary hover:text-accent transition-colors">
+                <a href="mailto:alifarman.3027@gmail.com" className="font-sans text-[0.875rem] text-text-secondary hover:text-accent transition-colors">
                   Email
                 </a>
               </li>

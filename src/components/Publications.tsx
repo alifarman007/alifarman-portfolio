@@ -52,41 +52,44 @@ export default function Publications() {
         </motion.h2>
 
         <div ref={ref} className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {pubs.map((pub, i) => (
-            <motion.a
-              href={pub.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              key={i}
-              initial={{ opacity: 0, x: i === 0 ? -30 : 30 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.2 + i * 0.1 }}
-              className="glass-card p-8 md:p-10 flex flex-col h-full group hover:-translate-y-2 hover:border-accent/40 hover:shadow-card-hover transition-all duration-300"
-            >
-              <div className="flex justify-between items-start mb-6">
-                <div className="font-mono text-[0.875rem] font-bold text-accent tracking-wider uppercase">
-                  {pub.publisher} <span className="text-text-tertiary mx-2">·</span> {pub.year}
+          {pubs.map((pub, i) => {
+            const CardWrapper = pub.link !== '#' ? motion.a : motion.div;
+            const wrapperProps = pub.link !== '#' ? { href: pub.link, target: "_blank", rel: "noopener noreferrer" } : {};
+            
+            return (
+              <CardWrapper
+                {...wrapperProps}
+                key={i}
+                initial={{ opacity: 0, x: i === 0 ? -30 : 30 }}
+                animate={inView ? { opacity: 1, x: 0 } : {}}
+                transition={{ duration: 0.6, delay: 0.2 + i * 0.1 }}
+                className={`glass-card p-8 md:p-10 flex flex-col h-full group transition-all duration-300 ${pub.link !== '#' ? 'hover:-translate-y-2 hover:border-accent/40 hover:shadow-card-hover cursor-pointer' : ''}`}
+              >
+                <div className="flex justify-between items-start mb-6">
+                  <div className="font-mono text-[0.875rem] font-bold text-accent tracking-wider uppercase">
+                    {pub.publisher} <span className="text-text-tertiary mx-2">·</span> {pub.year}
+                  </div>
+                  {pub.link !== '#' && <ExternalLink size={20} className="text-text-tertiary group-hover:text-accent transition-colors" />}
                 </div>
-                <ExternalLink size={20} className="text-text-tertiary group-hover:text-accent transition-colors" />
-              </div>
 
-              <h3 className="font-display text-[1.5rem] md:text-[1.75rem] font-semibold text-text-primary leading-tight mb-4 group-hover:text-accent transition-colors">
-                {pub.title}
-              </h3>
+                <h3 className={`font-display text-[1.5rem] md:text-[1.75rem] font-semibold text-text-primary leading-tight mb-4 transition-colors ${pub.link !== '#' ? 'group-hover:text-accent' : ''}`}>
+                  {pub.title}
+                </h3>
 
-              <p className="font-sans text-[1rem] text-text-secondary mb-8 flex-grow">
-                {pub.venue}
-              </p>
+                <p className="font-sans text-[1rem] text-text-secondary mb-8 flex-grow">
+                  {pub.venue}
+                </p>
 
-              <div className="flex flex-wrap gap-2 mt-auto">
-                {pub.tags.map((tag, j) => (
-                  <span key={j} className="px-3 py-1.5 rounded bg-bg-surface border border-border-subtle font-mono text-[0.75rem] text-text-tertiary group-hover:border-accent/30 transition-colors">
-                    [{tag}]
-                  </span>
-                ))}
-              </div>
-            </motion.a>
-          ))}
+                <div className="flex flex-wrap gap-2 mt-auto">
+                  {pub.tags.map((tag, j) => (
+                    <span key={j} className={`px-3 py-1.5 rounded bg-bg-surface border border-border-subtle font-mono text-[0.75rem] text-text-tertiary transition-colors ${pub.link !== '#' ? 'group-hover:border-accent/30' : ''}`}>
+                      [{tag}]
+                    </span>
+                  ))}
+                </div>
+              </CardWrapper>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -24,7 +24,7 @@ export default function Hero() {
             AI Engineer & Product Builder
           </motion.div>
 
-          <h1 className="font-display font-bold text-text-primary leading-[1.05] tracking-tight mb-8 text-5xl sm:text-6xl md:text-7xl lg:text-8xl">
+          <h1 className="font-display font-bold text-text-primary leading-[1.05] tracking-tight mb-8 text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
             <div className="flex flex-wrap gap-x-4 md:gap-x-8 overflow-hidden">
               <div className="flex">
                 {nameFirst.map((letter, i) => (
@@ -158,8 +158,8 @@ export default function Hero() {
         className="absolute bottom-20 left-0 right-0 overflow-hidden flex flex-col gap-2 opacity-40 pointer-events-none"
       >
         <div className="flex whitespace-nowrap animate-marquee w-max">
-          <span className="font-mono text-[0.75rem] text-text-tertiary mx-4">YOLO v11 • DETECTRON2 • PyTorch • TensorFlow • OpenCV • TensorRT • ONNX • FAISS • YOLO v11 • DETECTRON2 • PyTorch • TensorFlow • OpenCV • TensorRT • ONNX • FAISS •</span>
-          <span className="font-mono text-[0.75rem] text-text-tertiary mx-4">YOLO v11 • DETECTRON2 • PyTorch • TensorFlow • OpenCV • TensorRT • ONNX • FAISS • YOLO v11 • DETECTRON2 • PyTorch • TensorFlow • OpenCV • TensorRT • ONNX • FAISS •</span>
+          <span className="font-mono text-[0.75rem] text-text-tertiary mx-4">YOLO v8/v11/v26 • DETECTRON2 • PyTorch • TensorFlow • OpenCV • TensorRT • ONNX • FAISS • YOLO v8/v11/v26 • DETECTRON2 • PyTorch • TensorFlow • OpenCV • TensorRT • ONNX • FAISS •</span>
+          <span className="font-mono text-[0.75rem] text-text-tertiary mx-4">YOLO v8/v11/v26 • DETECTRON2 • PyTorch • TensorFlow • OpenCV • TensorRT • ONNX • FAISS • YOLO v8/v11/v26 • DETECTRON2 • PyTorch • TensorFlow • OpenCV • TensorRT • ONNX • FAISS •</span>
         </div>
         <div className="flex whitespace-nowrap animate-marquee-reverse w-max">
           <span className="font-mono text-[0.75rem] text-text-tertiary mx-4">DOCKER • KUBERNETES • AWS • NVIDIA A100 • JETSON NANO • LANGCHAIN • RAG • FastAPI • DOCKER • KUBERNETES • AWS • NVIDIA A100 • JETSON NANO • LANGCHAIN • RAG • FastAPI •</span>

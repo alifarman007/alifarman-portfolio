@@ -14,7 +14,7 @@ export default function TechStack() {
     },
     {
       name: 'COMPUTER VISION',
-      skills: ['YOLO v8/v11', 'Detectron2', 'OpenCV', 'Custom CNN', 'Real-time Detection & Tracking']
+      skills: ['YOLO v8/v11/v26', 'Detectron2', 'OpenCV', 'Custom CNN', 'Real-time Detection & Tracking']
     },
     {
       name: 'NLP & LLMs',
