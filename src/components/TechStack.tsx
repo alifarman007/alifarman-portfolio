@@ -88,16 +88,21 @@ export default function TechStack() {
           animate={inView ? "visible" : "hidden"}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12"
         >
-          {categories.map((category, i) => (
-            <motion.div key={i} variants={itemVariants} className="flex flex-col">
-              <h3 className="font-mono text-[0.75rem] text-text-tertiary uppercase tracking-widest mb-4 border-b border-border-subtle pb-2">
-                {category.name}
+          {categories.map((category) => (
+            <motion.div
+              key={category.name}
+              variants={itemVariants}
+              className="flex flex-col rounded-xl p-4 -m-4 border border-transparent hover:border-border-subtle hover:bg-bg-primary/25 transition-colors duration-300"
+            >
+              <h3 className="font-mono text-[0.75rem] text-text-tertiary uppercase tracking-widest mb-4 border-b border-border-subtle pb-2 flex items-center justify-between gap-4">
+                <span>{category.name}</span>
+                <span className="text-[0.65rem] text-accent/80">{category.skills.length}</span>
               </h3>
               <div className="flex flex-wrap gap-2.5">
                 {category.skills.map((skill, j) => (
                   <span
                     key={j}
-                    className="px-3 py-1.5 rounded-md bg-bg-surface border border-border-subtle font-mono text-[0.8125rem] text-text-secondary hover:border-accent/50 hover:text-text-primary hover:shadow-glow-sm transition-all duration-300 cursor-default"
+                    className="px-3 py-1.5 rounded-md bg-bg-surface border border-border-subtle font-mono text-[0.8125rem] text-text-secondary hover:border-accent/50 hover:bg-bg-elevated hover:text-text-primary hover:shadow-glow-sm transition-all duration-300 cursor-default"
                   >
                     {skill}
                   </span>
