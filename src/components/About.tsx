@@ -67,7 +67,7 @@ export default function About() {
               transition={{ duration: 0.5 }}
               className="font-mono text-[0.8125rem] text-accent tracking-[0.15em] uppercase mb-4"
             >
-              01 — ABOUT
+              02 — ABOUT
             </motion.div>
 
             <motion.h2

@@ -1,3 +1,28 @@
+export interface ArchNode {
+  id: string;
+  label: string;
+  sublabel?: string;
+  icon: string;
+  x: number;
+  y: number;
+  w?: number;
+  tone?: 'accent' | 'blue' | 'amber';
+}
+
+export interface ArchEdge {
+  from: string;
+  to: string;
+  tone?: 'accent' | 'blue' | 'amber';
+}
+
+export interface CaseStudy {
+  problem: string;
+  constraints: string[];
+  decisions: { choice: string; over: string; because: string }[];
+  impact: { value: string; label: string }[];
+  architecture: { nodes: ArchNode[]; edges: ArchEdge[] };
+}
+
 export interface Product {
   id: string;
   num: string;
@@ -10,6 +35,8 @@ export interface Product {
   metrics?: { label: string; value: string }[];
   fullDescription?: string;
   roi?: string[];
+  flagship?: boolean;
+  caseStudy?: CaseStudy;
 }
 
 export const products: Product[] = [
@@ -42,7 +69,42 @@ Systems Built:
       'Eliminated dedicated counting labor (2-4 staff/shift/line)',
       'Real-time production visibility',
       'Accurate yield and loss tracking'
-    ]
+    ],
+    flagship: true,
+    caseStudy: {
+      problem: 'Kazi Food counted production output by hand — 2–4 staff per shift per line, with the error rates to match. The job: count chicken, eggs, and frozen products in real time from live cameras across multiple manufacturing facilities.',
+      constraints: [
+        '26 concurrent camera feeds at 30 FPS — no dropped frames',
+        'Production-floor conditions: variable lighting, occlusion, high-speed belts',
+        'On-prem NVIDIA GPUs — throughput per card is the budget',
+        '98% accuracy required for yield and loss tracking'
+      ],
+      decisions: [
+        { choice: 'TensorRT engines', over: 'raw PyTorch inference', because: '3× throughput on the same GPUs' },
+        { choice: 'YOLOv8-class detectors', over: 'heavier two-stage models', because: '26 feeds × 30 FPS leaves no latency headroom' },
+        { choice: 'frame-batch scheduling', over: 'per-stream loops', because: 'batching across cameras kept GPU utilization above 85%' }
+      ],
+      impact: [
+        { value: '26', label: 'feeds @ 30FPS' },
+        { value: '98%', label: 'accuracy' },
+        { value: '0', label: 'manual counting staff' }
+      ],
+      architecture: {
+        nodes: [
+          { id: 'cams', label: '26 CAMERAS', sublabel: 'RTSP @ 30FPS', icon: 'video', x: 80, y: 60, tone: 'blue' },
+          { id: 'batch', label: 'FRAME BATCHER', sublabel: 'scheduler', icon: 'layers', x: 80, y: 190, tone: 'amber' },
+          { id: 'engine', label: 'YOLOv8 · TENSORRT', sublabel: 'GPU inference', icon: 'cpu', x: 280, y: 125, w: 150, tone: 'accent' },
+          { id: 'track', label: 'TRACK + COUNT', sublabel: 'line logic', icon: 'scan', x: 470, y: 60, tone: 'accent' },
+          { id: 'dash', label: 'LIVE DASHBOARD', sublabel: 'yield & loss', icon: 'chart', x: 470, y: 190, tone: 'blue' }
+        ],
+        edges: [
+          { from: 'cams', to: 'batch', tone: 'blue' },
+          { from: 'batch', to: 'engine', tone: 'amber' },
+          { from: 'engine', to: 'track', tone: 'accent' },
+          { from: 'track', to: 'dash', tone: 'accent' }
+        ]
+      }
+    }
   },
   {
     id: '2',
@@ -81,7 +143,41 @@ Systems Built:
       'Digitized over 1M+ legacy documents',
       'Reduced data entry costs by 90%',
       'Accelerated document processing turnaround time'
-    ]
+    ],
+    flagship: true,
+    caseStudy: {
+      problem: 'Archives of degraded, handwritten, complex-layout Bangla documents that off-the-shelf OCR reads as noise. The goal: a pipeline accurate enough to digitize a million-plus legacy documents without an army of manual re-typers.',
+      constraints: [
+        'Bangla is low-resource — no off-the-shelf model reads it reliably',
+        'Degraded scans, handwriting, specialized fonts',
+        'Complex layouts: tables, multi-column, stamps',
+        'Seconds per page to make 1M+ documents feasible'
+      ],
+      decisions: [
+        { choice: 'custom fine-tuned recognition models', over: 'off-the-shelf OCR', because: 'generic engines fail on Bangla conjuncts and degraded print' },
+        { choice: 'layout-aware parsing', over: 'raw text extraction', because: 'a table read row-by-row is data; read as a stream it is garbage' }
+      ],
+      impact: [
+        { value: '99.2%', label: 'accuracy' },
+        { value: '2s', label: 'per page' },
+        { value: '1M+', label: 'documents digitized' }
+      ],
+      architecture: {
+        nodes: [
+          { id: 'scan', label: 'RAW SCANS', sublabel: 'degraded, mixed', icon: 'file', x: 80, y: 60, tone: 'blue' },
+          { id: 'pre', label: 'PREPROCESS', sublabel: 'deskew · denoise', icon: 'wand', x: 80, y: 190, tone: 'amber' },
+          { id: 'layout', label: 'LAYOUT ANALYSIS', sublabel: 'tables · columns', icon: 'layout', x: 280, y: 125, w: 145, tone: 'accent' },
+          { id: 'ocr', label: 'FINE-TUNED OCR', sublabel: 'Bangla CNN', icon: 'brain', x: 470, y: 60, tone: 'accent' },
+          { id: 'out', label: 'STRUCTURED TEXT', sublabel: 'validated output', icon: 'database', x: 470, y: 190, tone: 'blue' }
+        ],
+        edges: [
+          { from: 'scan', to: 'pre', tone: 'blue' },
+          { from: 'pre', to: 'layout', tone: 'amber' },
+          { from: 'layout', to: 'ocr', tone: 'accent' },
+          { from: 'ocr', to: 'out', tone: 'accent' }
+        ]
+      }
+    }
   },
   {
     id: '4',
@@ -314,7 +410,42 @@ Systems Built:
       'Reduced information retrieval time by 80%',
       'Decreased support ticket volume',
       'Accelerated employee onboarding'
-    ]
+    ],
+    flagship: true,
+    caseStudy: {
+      problem: 'Kazi Farms teams were losing hours hunting answers across 13,000+ internal documents — policies, SOPs, operational reports. The task: instant, source-cited answers for employees, without shipping company data to a third party.',
+      constraints: [
+        '13,000+ heterogeneous documents — PDFs, scans, tables',
+        'Every answer must cite its sources',
+        'Company data stays inside the perimeter',
+        'Sub-2-second responses for interactive use'
+      ],
+      decisions: [
+        { choice: 'hybrid retrieval (BM25 + dense)', over: 'pure vector search', because: 'exact codes and part numbers die in embedding space' },
+        { choice: 'structure-aware chunking', over: 'fixed-size chunks', because: 'tables and headers carry the meaning — cutting mid-boundary broke retrieval' },
+        { choice: 'self-hosted inference', over: 'hosted LLM APIs', because: 'data control was a hard requirement' }
+      ],
+      impact: [
+        { value: '13,000+', label: 'documents indexed' },
+        { value: '<2s', label: 'response time' },
+        { value: '80%', label: 'less retrieval time' }
+      ],
+      architecture: {
+        nodes: [
+          { id: 'docs', label: '13K DOCUMENTS', sublabel: 'PDF · scan · table', icon: 'file', x: 80, y: 60, tone: 'blue' },
+          { id: 'chunk', label: 'STRUCTURE CHUNKER', sublabel: 'layout-aware', icon: 'scissors', x: 80, y: 190, w: 150, tone: 'amber' },
+          { id: 'index', label: 'HYBRID INDEX', sublabel: 'BM25 + FAISS', icon: 'database', x: 280, y: 125, tone: 'accent' },
+          { id: 'llm', label: 'SELF-HOSTED LLM', sublabel: 'grounded generation', icon: 'brain', x: 470, y: 60, w: 145, tone: 'accent' },
+          { id: 'ans', label: 'CITED ANSWER', sublabel: 'source-linked', icon: 'message', x: 470, y: 190, tone: 'blue' }
+        ],
+        edges: [
+          { from: 'docs', to: 'chunk', tone: 'blue' },
+          { from: 'chunk', to: 'index', tone: 'amber' },
+          { from: 'index', to: 'llm', tone: 'accent' },
+          { from: 'llm', to: 'ans', tone: 'accent' }
+        ]
+      }
+    }
   },
   {
     id: '16',

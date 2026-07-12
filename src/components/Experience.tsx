@@ -77,7 +77,7 @@ export default function Experience() {
           transition={{ duration: 0.5 }}
           className="font-mono text-[0.8125rem] text-accent tracking-[0.15em] uppercase mb-4 text-center md:text-left"
         >
-          02 — EXPERIENCE
+          03 — EXPERIENCE
         </motion.div>
 
         <motion.h2

@@ -68,7 +68,7 @@ export default function TechStack() {
           transition={{ duration: 0.5 }}
           className="font-mono text-[0.8125rem] text-accent tracking-[0.15em] uppercase mb-4 text-center"
         >
-          04 — SKILLS
+          05 — SKILLS
         </motion.div>
 
         <motion.h2

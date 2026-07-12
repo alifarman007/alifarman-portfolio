@@ -28,7 +28,7 @@ export default function Clients() {
           transition={{ duration: 0.5 }}
           className="font-mono text-[0.8125rem] text-accent tracking-[0.15em] uppercase mb-16 text-center"
         >
-          06 — CLIENTS
+          07 — CLIENTS
         </motion.div>
 
         <div ref={ref} className="flex flex-wrap justify-center items-center gap-x-12 md:gap-x-20 gap-y-12">

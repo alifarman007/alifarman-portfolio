@@ -7,6 +7,7 @@ import Navbar from './components/Navbar';
 import CursorGlow from './components/CursorGlow';
 import Hero from './components/Hero';
 import MetricsBar from './components/MetricsBar';
+import FlagshipWork from './components/FlagshipWork';
 import About from './components/About';
 import Experience from './components/Experience';
 import Products from './components/Products';
@@ -29,6 +30,7 @@ export default function App() {
       <main className="relative z-10 flex flex-col">
         <Hero />
         <MetricsBar />
+        <FlagshipWork />
         <About />
         <Experience />
         <Products />

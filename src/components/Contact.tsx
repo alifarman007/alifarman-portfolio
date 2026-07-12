@@ -24,7 +24,7 @@ export default function Contact() {
               transition={{ duration: 0.5 }}
               className="font-mono text-[0.8125rem] text-accent tracking-[0.15em] uppercase mb-4"
             >
-              08 — CONTACT
+              09 — CONTACT
             </motion.div>
 
             <motion.h2

@@ -51,7 +51,7 @@ export default function Products() {
           transition={{ duration: 0.5 }}
           className="font-mono text-[0.8125rem] text-accent tracking-[0.15em] uppercase mb-4"
         >
-          03 — PRODUCTS
+          04 — PRODUCTS
         </motion.div>
 
         <motion.h2
@@ -101,6 +101,9 @@ export default function Products() {
                   </div>
                   <div className="flex flex-col items-end gap-2">
                     <div className="flex items-center gap-2">
+                      {product.flagship && (
+                        <span className="font-mono text-[0.625rem] text-accent border border-accent/30 bg-accent/10 rounded px-1.5 py-0.5 tracking-wider">FLAGSHIP</span>
+                      )}
                       <span className={`w-2 h-2 rounded-full ${product.status === 'COMPLETED' ? 'bg-status-live' : 'bg-status-dev'}`}></span>
                       <span className="font-mono text-[0.6875rem] text-text-tertiary tracking-wider uppercase">{product.status}</span>
                     </div>
