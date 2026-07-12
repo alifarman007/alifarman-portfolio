@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Mail, MapPin, Github, Linkedin } from 'lucide-react';
+import AvailabilityChip from './AvailabilityChip';
 
 export default function Contact() {
   const { ref, inView } = useInView({
@@ -93,7 +94,9 @@ export default function Contact() {
               <p className="font-sans text-text-secondary mb-8">
                 I prefer direct emails over contact forms. Feel free to drop me a line about your project, and I'll get back to you within 24 hours.
               </p>
-              
+
+              <AvailabilityChip />
+
               <a
                 href="mailto:alifarman.3027@gmail.com"
                 className="w-full h-14 rounded-xl font-sans font-semibold text-[1rem] flex items-center justify-center gap-2 transition-all duration-300 bg-accent text-accent-ink hover:bg-accent-glow hover:shadow-glow-md"

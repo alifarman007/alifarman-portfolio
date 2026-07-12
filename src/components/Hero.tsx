@@ -2,13 +2,14 @@ import { motion } from 'framer-motion';
 import { ArrowDown, Download } from 'lucide-react';
 import { stats } from '../data/stats';
 import AIEngineerWorkbench from './hero/AIEngineerWorkbench';
+import AvailabilityChip from './AvailabilityChip';
 
 export default function Hero() {
   const nameFirst = "ALIF".split("");
   const nameLast = "ARMAN".split("");
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-center overflow-hidden pt-20">
+    <section id="home" className="relative min-h-screen flex flex-col justify-center overflow-hidden pt-20">
       {/* Ambient Glow */}
       <div className="absolute top-1/4 -left-1/4 w-[500px] h-[500px] rounded-full bg-[radial-gradient(circle,rgba(6,214,160,0.12)_0%,transparent_70%)] blur-[60px] pointer-events-none" />
       <div className="absolute bottom-1/4 -right-1/4 w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,rgba(6,214,160,0.08)_0%,transparent_70%)] blur-[80px] pointer-events-none" />
@@ -17,6 +18,15 @@ export default function Hero() {
 
         {/* Left Column */}
         <div className="lg:col-span-7 flex flex-col items-start">
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+            className="mb-5"
+          >
+            <AvailabilityChip />
+          </motion.div>
+
           <motion.div
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}

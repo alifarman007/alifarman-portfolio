@@ -6,7 +6,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
           
           <div className="md:col-span-6 lg:col-span-4">
-            <a href="#" className="font-display font-semibold text-2xl tracking-wide text-text-primary block mb-2">
+            <a href="#home" className="font-display font-semibold text-2xl tracking-wide text-text-primary block mb-2">
               ALIF ARMAN
             </a>
             <div className="font-mono text-[0.8125rem] text-accent tracking-[0.15em] uppercase mb-6">

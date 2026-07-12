@@ -33,7 +33,7 @@ export default function Navbar() {
         }`}
       >
         <div className="max-w-[1400px] mx-auto px-5 md:px-10 h-full flex items-center justify-between">
-          <a href="#" className="font-display font-semibold text-xl tracking-wide text-text-primary">
+          <a href="#home" className="font-display font-semibold text-xl tracking-wide text-text-primary">
             ALIF ARMAN
           </a>
 
