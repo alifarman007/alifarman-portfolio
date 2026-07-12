@@ -22,6 +22,7 @@ const FlagshipWork = lazy(() => import('./components/FlagshipWork'));
 const About = lazy(() => import('./components/About'));
 const Experience = lazy(() => import('./components/Experience'));
 const Products = lazy(() => import('./components/Products'));
+const AgenticSystems = lazy(() => import('./components/AgenticSystems'));
 const TechStack = lazy(() => import('./components/TechStack'));
 const Publications = lazy(() => import('./components/Publications'));
 const Clients = lazy(() => import('./components/Clients'));
@@ -146,6 +147,7 @@ export default function App() {
         <LazyMount id="about" minHeight={900}><About /></LazyMount>
         <LazyMount id="experience" minHeight={1500}><Experience /></LazyMount>
         <LazyMount id="products" minHeight={2000}><Products /></LazyMount>
+        <LazyMount id="agentic" minHeight={1300}><AgenticSystems /></LazyMount>
         <LazyMount id="skills" minHeight={900}><TechStack /></LazyMount>
         <LiveDemoSection />
         <LazyMount id="publications" minHeight={600}><Publications /></LazyMount>

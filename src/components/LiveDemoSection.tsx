@@ -14,7 +14,7 @@ export default function LiveDemoSection() {
   return (
     <section id="demo" className="py-24 md:py-32 relative z-10">
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
-        <Eyebrow label="06 — LIVE DEMO" className="mb-4" />
+        <Eyebrow label="07 — LIVE DEMO" className="mb-4" />
 
         <MaskedHeading
           lines={['Run my work.', 'Right here.']}

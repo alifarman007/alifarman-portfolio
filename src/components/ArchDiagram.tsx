@@ -11,6 +11,8 @@ import {
   MessageSquare,
   ScanLine,
   Scissors,
+  ShieldCheck,
+  UserRound,
   Video,
   Wand2,
   type LucideIcon,
@@ -30,6 +32,8 @@ const ICONS: Record<string, LucideIcon> = {
   database: Database,
   scissors: Scissors,
   message: MessageSquare,
+  shield: ShieldCheck,
+  user: UserRound,
 };
 
 const TONES: Record<string, string> = {
@@ -45,9 +49,17 @@ interface ArchDiagramProps {
   edges: ArchEdge[];
   viewBox?: string;
   className?: string;
+  /** Tailwind min-width class for the inner svg (horizontal-scroll floor on mobile). */
+  minWidthClass?: string;
 }
 
-export default function ArchDiagram({ nodes, edges, viewBox = '0 0 560 250', className = '' }: ArchDiagramProps) {
+export default function ArchDiagram({
+  nodes,
+  edges,
+  viewBox = '0 0 560 250',
+  className = '',
+  minWidthClass = 'min-w-[520px]',
+}: ArchDiagramProps) {
   const reduceMotion = useReducedMotion();
   // Signal-flow loops only run while the diagram is actually on screen.
   const { ref, inView } = useInView({ threshold: 0.15 });
@@ -56,7 +68,7 @@ export default function ArchDiagram({ nodes, edges, viewBox = '0 0 560 250', cla
 
   return (
     <div ref={ref} className={`overflow-x-auto hide-scrollbar ${className}`}>
-      <svg viewBox={viewBox} className="w-full min-w-[520px]" role="img" aria-label="System architecture diagram">
+      <svg viewBox={viewBox} className={`w-full ${minWidthClass}`} role="img" aria-label="System architecture diagram">
         {/* Edges (behind nodes) */}
         {edges.map((edge, i) => {
           const a = byId.get(edge.from);

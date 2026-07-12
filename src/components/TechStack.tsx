@@ -62,7 +62,7 @@ export default function TechStack() {
     <section className="py-24 md:py-32 relative z-10 bg-bg-void/50 horizon-y">
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
         
-        <Eyebrow label="05 — SKILLS" className="mb-4 justify-center" />
+        <Eyebrow label="06 — SKILLS" className="mb-4 justify-center" />
 
         <MaskedHeading
           lines={['Technologies &', 'Infrastructure']}

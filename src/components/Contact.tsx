@@ -47,7 +47,7 @@ export default function Contact() {
     <section className="py-24 md:py-32 relative z-10 bg-bg-void/50 horizon-t">
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
 
-        <Eyebrow label="10 — CONTACT" className="mb-4" />
+        <Eyebrow label="11 — CONTACT" className="mb-4" />
 
         <MaskedHeading
           lines={["Let's Build", 'Something']}

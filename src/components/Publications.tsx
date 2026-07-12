@@ -34,7 +34,7 @@ export default function Publications() {
     <section className="py-24 md:py-32 relative z-10">
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
         
-        <Eyebrow label="07 — PUBLICATIONS" className="mb-4" />
+        <Eyebrow label="08 — PUBLICATIONS" className="mb-4" />
 
         <MaskedHeading
           lines={['Research &', 'Academic Work']}
