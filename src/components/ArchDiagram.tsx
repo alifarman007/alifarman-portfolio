@@ -84,7 +84,9 @@ export default function ArchDiagram({ nodes, edges, viewBox = '0 0 560 250', cla
                   <motion.circle
                     r="2.6"
                     fill={color}
-                    initial={false}
+                    cx={a.x}
+                    cy={a.y}
+                    initial={{ cx: a.x, cy: a.y, opacity: 0 }}
                     animate={{ cx: [a.x, b.x], cy: [a.y, b.y], opacity: [0, 1, 0] }}
                     transition={{ duration: 2.2 + i * 0.3, delay: 0.5 + i * 0.35, repeat: Infinity, ease: 'easeInOut' }}
                   />

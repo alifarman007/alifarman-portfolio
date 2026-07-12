@@ -94,6 +94,7 @@ export default function Navbar() {
           <button
             className="md:hidden text-text-primary"
             onClick={() => setIsMobileMenuOpen(true)}
+            aria-label="Open navigation menu"
           >
             <Menu size={24} />
           </button>
@@ -106,6 +107,7 @@ export default function Navbar() {
           <button
             className="absolute top-6 right-6 text-text-primary"
             onClick={() => setIsMobileMenuOpen(false)}
+            aria-label="Close navigation menu"
           >
             <X size={32} />
           </button>

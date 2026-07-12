@@ -27,7 +27,7 @@ export default function Blog() {
   ];
 
   return (
-    <section id="blog" className="py-24 md:py-32 relative z-10">
+    <section className="py-24 md:py-32 relative z-10">
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
 
         <motion.div

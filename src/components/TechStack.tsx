@@ -58,7 +58,7 @@ export default function TechStack() {
   };
 
   return (
-    <section id="skills" className="py-24 md:py-32 relative z-10 bg-bg-void/50 border-y border-border-subtle">
+    <section className="py-24 md:py-32 relative z-10 bg-bg-void/50 border-y border-border-subtle">
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
         
         <motion.div

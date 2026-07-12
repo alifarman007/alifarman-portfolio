@@ -1,20 +1,36 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# alifarman.vercel.app
 
-# Run and deploy your AI Studio app
+Personal portfolio of Alif Arman — AI Engineer at Sysnova, Dhaka, Bangladesh.
+A single-page site covering production AI systems (computer vision, NLP/RAG,
+document AI, edge deployment), flagship case studies with architecture
+diagrams, publications, and a live in-browser YOLOv8 object-detection demo
+running on onnxruntime-web — no server, nothing uploaded.
 
-This contains everything you need to run your app locally.
+## Stack
 
-View your app in AI Studio: https://ai.studio/apps/292c32f8-cfce-4c14-8121-a1bb6935fb91
+- React 19 + TypeScript (strict), Vite 6
+- Tailwind CSS 4
+- framer-motion, Lenis (smooth scroll)
+- onnxruntime-web + an int8-quantized YOLOv8n (3.5 MB) for the live demo
 
-## Run Locally
+## Run locally
 
-**Prerequisites:**  Node.js
+```bash
+npm install
+npm run dev
+```
 
+`npm run build` produces the production bundle, `npm run preview` serves it,
+`npm run lint` type-checks, and `npm run og` regenerates `public/og.png`
+from `assets/og-source.svg`.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Deploy
+
+Deployed on Vercel — pushes to `main` go live. No environment variables
+required.
+
+## Fonts
+
+Clash Display and Satoshi are self-hosted under the ITF Free Font License
+(via Fontshare); JetBrains Mono under the SIL Open Font License 1.1.
+Details in `public/fonts/LICENSE.txt`.

@@ -22,7 +22,7 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
+            transition={{ duration: 0.5, delay: 0.05 }}
             className="mb-5"
           >
             <AvailabilityChip />
@@ -31,7 +31,7 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.35 }}
+            transition={{ duration: 0.5, delay: 0.15 }}
             className="font-mono text-[0.8125rem] text-accent tracking-[0.15em] uppercase mb-6"
           >
             AI Engineer & Product Builder
@@ -46,7 +46,7 @@ export default function Hero() {
                     className="inline-block"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: 0.45 + i * 0.035 }}
+                    transition={{ duration: 0.4, delay: 0.2 + i * 0.03 }}
                   >
                     {letter}
                   </motion.span>
@@ -59,7 +59,7 @@ export default function Hero() {
                     className="inline-block text-accent drop-shadow-lg"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: 0.6 + i * 0.035 }}
+                    transition={{ duration: 0.4, delay: 0.34 + i * 0.03 }}
                   >
                     {letter}
                   </motion.span>
@@ -71,7 +71,7 @@ export default function Hero() {
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.85 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
             className="font-sans text-[1.125rem] text-text-secondary leading-[1.7] max-w-xl mb-10"
           >
             I architect and deploy production AI systems that see, read,
@@ -83,7 +83,7 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 1.05, type: 'spring' }}
+            transition={{ duration: 0.5, delay: 0.6, type: 'spring' }}
             className="flex flex-wrap gap-4"
           >
             <Magnetic>
@@ -113,7 +113,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1.2 }}
+          transition={{ duration: 0.8, delay: 0.7 }}
           className="lg:col-span-5 relative h-[400px] lg:h-[600px] w-full flex items-center justify-center"
         >
           <AIEngineerWorkbench />
@@ -124,7 +124,7 @@ export default function Hero() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.4 }}
+        transition={{ duration: 1, delay: 0.9 }}
         className="absolute bottom-20 left-0 right-0 overflow-hidden flex flex-col gap-2 opacity-40 pointer-events-none"
       >
         <div className="flex whitespace-nowrap animate-marquee w-max">
@@ -141,7 +141,7 @@ export default function Hero() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.6 }}
+        transition={{ duration: 1, delay: 1.1 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 text-text-tertiary animate-bounce"
       >
         <ArrowDown size={20} />

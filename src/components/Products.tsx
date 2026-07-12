@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { products, Product } from '../data/products';
 import { X, ArrowRight, ArrowLeft } from 'lucide-react';
@@ -6,6 +6,7 @@ import { X, ArrowRight, ArrowLeft } from 'lucide-react';
 export default function Products() {
   const [filter, setFilter] = useState('All');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
 
   const categories = ['All', 'Computer Vision', 'NLP & LLM', 'Document AI', 'Security', 'Analytics', 'Automation'];
 
@@ -25,9 +26,33 @@ export default function Products() {
         const currentIndex = products.findIndex(p => p.id === selectedProduct.id);
         if (currentIndex > 0) setSelectedProduct(products[currentIndex - 1]);
       }
+      // Trap Tab focus inside the modal while it is open
+      if (e.key === 'Tab' && selectedProduct && modalRef.current) {
+        const focusables = modalRef.current.querySelectorAll<HTMLElement>(
+          'button, a[href], input, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (!modalRef.current.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        } else if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedProduct]);
+
+  // Move focus into the modal when it opens
+  useEffect(() => {
+    if (selectedProduct) modalRef.current?.focus();
   }, [selectedProduct]);
 
   // Prevent scrolling when modal is open
@@ -41,7 +66,7 @@ export default function Products() {
   }, [selectedProduct]);
 
   return (
-    <section id="products" className="py-24 md:py-32 relative z-10">
+    <section className="py-24 md:py-32 relative z-10">
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
         
         <motion.div
@@ -73,7 +98,7 @@ export default function Products() {
               className={`whitespace-nowrap px-5 py-2 rounded-full font-sans text-[0.875rem] transition-all duration-300 border ${
                 filter === cat
                   ? 'bg-accent border-accent text-accent-ink font-semibold shadow-glow-sm'
-                  : 'bg-transparent border-border-subtle text-text-tertiary hover:border-accent/50 hover:text-text-primary'
+                  : 'bg-transparent border-border-subtle text-text-caption hover:border-accent/50 hover:text-text-primary'
               }`}
             >
               {cat} {cat === 'All' && `(${products.length}+)`}
@@ -93,6 +118,15 @@ export default function Products() {
                 transition={{ duration: 0.3 }}
                 key={product.id}
                 onClick={() => setSelectedProduct(product)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedProduct(product);
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+                aria-label={`Open case study: ${product.title}`}
                 className="glass-card p-6 flex flex-col h-full cursor-pointer group hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-card-hover transition-all duration-300"
               >
                 <div className="flex justify-between items-start mb-6">
@@ -105,7 +139,7 @@ export default function Products() {
                         <span className="font-mono text-[0.625rem] text-accent border border-accent/30 bg-accent/10 rounded px-1.5 py-0.5 tracking-wider">FLAGSHIP</span>
                       )}
                       <span className={`w-2 h-2 rounded-full ${product.status === 'COMPLETED' ? 'bg-status-live' : 'bg-status-dev'}`}></span>
-                      <span className="font-mono text-[0.6875rem] text-text-tertiary tracking-wider uppercase">{product.status}</span>
+                      <span className="font-mono text-[0.6875rem] text-text-caption tracking-wider uppercase">{product.status}</span>
                     </div>
                     {product.client && (
                       <span className="font-mono text-[0.6875rem] text-amber tracking-wider uppercase">{product.client}</span>
@@ -139,7 +173,7 @@ export default function Products() {
                     {product.metrics.map((m, i) => (
                       <div key={i} className="flex flex-col">
                         <span className="font-mono text-[0.875rem] text-accent font-bold">{m.value}</span>
-                        <span className="font-sans text-[0.6875rem] text-text-tertiary uppercase">{m.label}</span>
+                        <span className="font-sans text-[0.6875rem] text-text-caption uppercase">{m.label}</span>
                       </div>
                     ))}
                   </div>
@@ -165,6 +199,11 @@ export default function Products() {
             onClick={() => setSelectedProduct(null)}
           >
             <motion.div
+              ref={modalRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label={selectedProduct.title}
+              tabIndex={-1}
               initial={{ y: 50, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 50, opacity: 0 }}

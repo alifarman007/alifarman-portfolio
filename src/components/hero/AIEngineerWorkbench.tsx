@@ -59,6 +59,7 @@ export default function AIEngineerWorkbench() {
                 fill={i % 2 === 0 ? '#06D6A0' : '#3B82F6'}
                 cx={x1}
                 cy={y1}
+                initial={{ cx: x1, cy: y1, opacity: 0 }}
                 animate={{ cx: [x1, x2], cy: [y1, y2], opacity: [0, 1, 0] }}
                 transition={{ duration: 2.8 + i * 0.2, delay: 0.4 + i * 0.25, repeat: Infinity, ease: 'easeInOut' }}
               />

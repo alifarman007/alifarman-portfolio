@@ -55,7 +55,7 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="py-24 md:py-32 relative z-10">
+    <section className="py-24 md:py-32 relative z-10">
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
         <div ref={ref} className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-center">
           

@@ -37,7 +37,7 @@ export default function MetricsBar() {
                 )}
                 {metric.suffix}
               </div>
-              <div className="font-sans text-[0.8125rem] text-text-tertiary uppercase tracking-wider">
+              <div className="font-sans text-[0.8125rem] text-text-caption uppercase tracking-wider">
                 <span className="block">{metric.label}</span>
                 <span className="block">{metric.sublabel}</span>
               </div>

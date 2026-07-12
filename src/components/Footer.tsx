@@ -18,7 +18,7 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-3 lg:col-span-2 lg:col-start-7">
-            <h4 className="font-mono text-[0.75rem] text-text-tertiary uppercase tracking-widest mb-6">Navigate</h4>
+            <h3 className="font-mono text-[0.75rem] text-text-caption uppercase tracking-widest mb-6">Navigate</h3>
             <ul className="space-y-4">
               {['About', 'Skills', 'Products', 'Experience', 'Publications', 'Blog', 'Contact'].map((item) => (
                 <li key={item}>
@@ -31,7 +31,7 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-3 lg:col-span-2">
-            <h4 className="font-mono text-[0.75rem] text-text-tertiary uppercase tracking-widest mb-6">Connect</h4>
+            <h3 className="font-mono text-[0.75rem] text-text-caption uppercase tracking-widest mb-6">Connect</h3>
             <ul className="space-y-4">
               <li>
                 <a href="https://linkedin.com/in/alifarman07" target="_blank" rel="noopener noreferrer" className="font-sans text-[0.875rem] text-text-secondary hover:text-accent transition-colors">
@@ -59,10 +59,10 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 border-t border-border-subtle flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="font-sans text-[0.8125rem] text-text-tertiary">
+          <p className="font-sans text-[0.8125rem] text-text-caption">
             © {new Date().getFullYear()} Alif Arman. All rights reserved.
           </p>
-          <p className="font-sans text-[0.8125rem] text-text-tertiary">
+          <p className="font-sans text-[0.8125rem] text-text-caption">
             Built with React & Tailwind.
           </p>
         </div>
