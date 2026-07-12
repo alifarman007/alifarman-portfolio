@@ -49,7 +49,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="https://drive.google.com/file/d/1tLeDAS_HLGELTs-iLhNNJoqCUOgq93lO/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="font-sans text-[0.875rem] text-text-secondary hover:text-accent transition-colors">
+                <a href="/resume/Alif-Arman-AI-Engineer.pdf" target="_blank" rel="noopener noreferrer" className="font-sans text-[0.875rem] text-text-secondary hover:text-accent transition-colors">
                   Resume
                 </a>
               </li>

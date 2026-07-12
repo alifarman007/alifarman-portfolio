@@ -96,7 +96,7 @@ export default function Contact() {
               
               <a
                 href="mailto:alifarman.3027@gmail.com"
-                className="w-full h-14 rounded-xl font-sans font-medium text-[1rem] flex items-center justify-center gap-2 transition-all duration-300 bg-accent text-white hover:bg-accent-glow hover:shadow-glow-md"
+                className="w-full h-14 rounded-xl font-sans font-semibold text-[1rem] flex items-center justify-center gap-2 transition-all duration-300 bg-accent text-accent-ink hover:bg-accent-glow hover:shadow-glow-md"
               >
                 <Mail size={20} />
                 Send an Email

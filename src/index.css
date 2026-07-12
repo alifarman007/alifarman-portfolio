@@ -13,6 +13,7 @@
   --color-accent: var(--accent);
   --color-accent-glow: var(--accent-glow);
   --color-accent-dim: var(--accent-dim);
+  --color-accent-ink: var(--accent-ink);
 
   --color-amber: var(--amber);
   --color-rose: var(--rose);
@@ -49,6 +50,7 @@
   --accent:          #06D6A0;     /* Primary accent */
   --accent-glow:     #00FFB3;     /* Glow/emission state */
   --accent-dim:      #059669;     /* Muted accent (tags, subtle elements) */
+  --accent-ink:      #04120C;     /* Dark ink text on solid accent surfaces (WCAG) */
   
   /* ═══ SECONDARY ACCENTS ═══ */
   --amber:           #F59E0B;     /* Status: in-development, highlights */

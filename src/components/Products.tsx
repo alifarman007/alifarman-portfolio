@@ -72,7 +72,7 @@ export default function Products() {
               onClick={() => setFilter(cat)}
               className={`whitespace-nowrap px-5 py-2 rounded-full font-sans text-[0.875rem] transition-all duration-300 border ${
                 filter === cat
-                  ? 'bg-accent border-accent text-white shadow-glow-sm'
+                  ? 'bg-accent border-accent text-accent-ink font-semibold shadow-glow-sm'
                   : 'bg-transparent border-border-subtle text-text-tertiary hover:border-accent/50 hover:text-text-primary'
               }`}
             >
@@ -96,7 +96,7 @@ export default function Products() {
                 className="glass-card p-6 flex flex-col h-full cursor-pointer group hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-card-hover transition-all duration-300"
               >
                 <div className="flex justify-between items-start mb-6">
-                  <div className="w-8 h-8 rounded-md bg-accent flex items-center justify-center font-mono text-white text-[0.875rem] font-bold">
+                  <div className="w-8 h-8 rounded-md bg-accent flex items-center justify-center font-mono text-accent-ink text-[0.875rem] font-bold">
                     {product.num}
                   </div>
                   <div className="flex flex-col items-end gap-2">
@@ -191,7 +191,7 @@ export default function Products() {
               {/* Modal Content */}
               <div className="p-6 md:p-10 max-h-[80vh] overflow-y-auto">
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="w-10 h-10 rounded-lg bg-accent flex items-center justify-center font-mono text-white text-[1rem] font-bold">
+                  <div className="w-10 h-10 rounded-lg bg-accent flex items-center justify-center font-mono text-accent-ink text-[1rem] font-bold">
                     {selectedProduct.num}
                   </div>
                   <h2 className="font-display text-2xl md:text-3xl font-bold text-text-primary">

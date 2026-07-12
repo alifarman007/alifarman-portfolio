@@ -1,5 +1,6 @@
 import { useInView } from 'react-intersection-observer';
 import CountUp from 'react-countup';
+import { stats } from '../data/stats';
 
 export default function MetricsBar() {
   const { ref, inView } = useInView({
@@ -8,11 +9,11 @@ export default function MetricsBar() {
   });
 
   const metrics = [
-    { num: 15, suffix: '+', label: 'AI Products', sublabel: 'Shipped' },
-    { num: 5, suffix: '+', label: 'Years', sublabel: 'Building AI' },
-    { num: 7, suffix: '', label: 'Team Size', sublabel: 'Engineers' },
-    { num: 6, suffix: '+', label: 'Enterprise', sublabel: 'Clients' },
-    { num: 26, suffix: '', label: 'Camera', sublabel: 'Feeds at 30FPS' },
+    { num: stats.systemsBuilt, suffix: '+', label: 'AI Products', sublabel: 'Shipped' },
+    { num: stats.yearsBuilding, suffix: '+', label: 'Years', sublabel: 'Building AI' },
+    { num: stats.teamSize, suffix: '', label: 'Team Size', sublabel: 'Engineers' },
+    { num: stats.enterpriseClients, suffix: '', label: 'Enterprise', sublabel: 'Clients' },
+    { num: stats.cameraFeeds, suffix: '', label: 'Camera', sublabel: 'Feeds at 30FPS' },
   ];
 
   return (

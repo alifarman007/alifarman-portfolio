@@ -51,7 +51,7 @@ export default function Navbar() {
             ))}
             <a
               href="#contact"
-              className="ml-4 px-5 py-2 rounded-full border border-accent text-accent font-sans font-medium hover:bg-accent hover:text-white transition-all duration-300 flex items-center gap-2"
+              className="ml-4 px-5 py-2 rounded-full border border-accent text-accent font-sans font-medium hover:bg-accent hover:text-accent-ink transition-all duration-300 flex items-center gap-2"
             >
               <span className="w-2 h-2 rounded-full bg-accent"></span>
               Contact
@@ -91,7 +91,7 @@ export default function Navbar() {
             <a
               href="#contact"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="mt-4 px-8 py-3 rounded-full bg-accent text-white font-sans font-medium text-lg"
+              className="mt-4 px-8 py-3 rounded-full bg-accent text-accent-ink font-sans font-semibold text-lg"
             >
               Contact Me
             </a>
