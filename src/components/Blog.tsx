@@ -37,7 +37,7 @@ export default function Blog() {
           transition={{ duration: 0.5 }}
           className="font-mono text-[0.8125rem] text-accent tracking-[0.15em] uppercase mb-4"
         >
-          08 — FIELD NOTES
+          09 — FIELD NOTES
         </motion.div>
 
         <motion.h2

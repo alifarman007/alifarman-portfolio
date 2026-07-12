@@ -16,6 +16,7 @@ import About from './components/About';
 import Experience from './components/Experience';
 import Products from './components/Products';
 import TechStack from './components/TechStack';
+import LiveDemoSection from './components/LiveDemoSection';
 import Publications from './components/Publications';
 import Clients from './components/Clients';
 import Blog from './components/Blog';
@@ -74,6 +75,7 @@ export default function App() {
         <Experience />
         <Products />
         <TechStack />
+        <LiveDemoSection />
         <Publications />
         <Clients />
         <Blog />

@@ -38,7 +38,7 @@ export default function Publications() {
           transition={{ duration: 0.5 }}
           className="font-mono text-[0.8125rem] text-accent tracking-[0.15em] uppercase mb-4"
         >
-          06 — PUBLICATIONS
+          07 — PUBLICATIONS
         </motion.div>
 
         <motion.h2
