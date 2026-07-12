@@ -33,7 +33,7 @@ export default function Blog() {
     <section className="py-24 md:py-32 relative z-10">
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
 
-        <Eyebrow label="10 — FIELD NOTES" className="mb-4" />
+        <Eyebrow label="11 — FIELD NOTES" className="mb-4" />
 
         <MaskedHeading
           lines={['Lessons from', 'Production']}

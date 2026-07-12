@@ -13,6 +13,7 @@ import ScrollProgress from './components/ScrollProgress';
 import Hero from './components/Hero';
 import MetricsBar from './components/MetricsBar';
 import LiveDemoSection from './components/LiveDemoSection';
+import AskMyAgentSection from './components/AskMyAgentSection';
 import Footer from './components/Footer';
 
 // Below-fold sections load as separate chunks when they approach the viewport.
@@ -150,6 +151,7 @@ export default function App() {
         <LazyMount id="agentic" minHeight={1300}><AgenticSystems /></LazyMount>
         <LazyMount id="skills" minHeight={900}><TechStack /></LazyMount>
         <LiveDemoSection />
+        <AskMyAgentSection />
         <LazyMount id="publications" minHeight={600}><Publications /></LazyMount>
         <LazyMount minHeight={400}><Clients /></LazyMount>
         <LazyMount id="blog" minHeight={700}><Blog /></LazyMount>

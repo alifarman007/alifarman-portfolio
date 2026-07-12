@@ -1,0 +1,182 @@
+[
+ {
+  "id": "c1",
+  "source": "product: AI Vision Counting Systems",
+  "text": "AI Vision Counting Systems — Computer Vision, built for Kazi Food (completed). Real-time object counting from 26 concurrent camera feeds at 30 FPS with 98% accuracy. Chicken, egg, ice cream, frozen food counting across manufacturing facilities. Key numbers: Accuracy: 98%, Cameras: 26, Processing: 30 FPS."
+ },
+ {
+  "id": "c2",
+  "source": "case study: AI Vision Counting Systems",
+  "text": "AI Vision Counting Systems case study. Problem: Kazi Food counted production output by hand — 2–4 staff per shift per line, with the error rates to match. The job: count chicken, eggs, and frozen products in real time from live cameras across multiple manufacturing facilities. Impact: 26 feeds @ 30FPS, 98% accuracy, 0 manual counting staff."
+ },
+ {
+  "id": "c3",
+  "source": "case study: AI Vision Counting Systems",
+  "text": "AI Vision Counting Systems — key decisions: TensorRT engines over raw PyTorch inference (3× throughput on the same GPUs); YOLOv8-class detectors over heavier two-stage models (26 feeds × 30 FPS leaves no latency headroom); frame-batch scheduling over per-stream loops (batching across cameras kept GPU utilization above 85%)."
+ },
+ {
+  "id": "c4",
+  "source": "product: AI Detection & Recognition",
+  "text": "AI Detection & Recognition — Computer Vision, built for Multiple (completed). Advanced object detection and recognition systems deployed across various environments for automated monitoring and analysis. Key numbers: Precision: 96.5%, Latency: <50ms."
+ },
+ {
+  "id": "c5",
+  "source": "product: AI OCR System",
+  "text": "AI OCR System — Document AI (completed). High-accuracy Optical Character Recognition system specialized for complex documents and regional languages. Key numbers: Accuracy: 99.2%, Speed: 2s/page."
+ },
+ {
+  "id": "c6",
+  "source": "case study: AI OCR System",
+  "text": "AI OCR System case study. Problem: Archives of degraded, handwritten, complex-layout Bangla documents that off-the-shelf OCR reads as noise. The goal: a pipeline accurate enough to digitize a million-plus legacy documents without an army of manual re-typers. Impact: 99.2% accuracy, 2s per page, 1M+ documents digitized."
+ },
+ {
+  "id": "c7",
+  "source": "case study: AI OCR System",
+  "text": "AI OCR System — key decisions: custom fine-tuned recognition models over off-the-shelf OCR (generic engines fail on Bangla conjuncts and degraded print); layout-aware parsing over raw text extraction (a table read row-by-row is data; read as a stream it is garbage)."
+ },
+ {
+  "id": "c8",
+  "source": "product: NID Detection & Identity Matching",
+  "text": "NID Detection & Identity Matching — Security (completed). Automated National ID card detection, data extraction, and facial matching for KYC processes. Key numbers: Match Rate: 99.8%, Processing: <1s."
+ },
+ {
+  "id": "c9",
+  "source": "product: AI Automation Systems",
+  "text": "AI Automation Systems — Automation (completed). End-to-end AI-driven automation pipelines for manufacturing and operational workflows. Key numbers: Uptime: 99.9%, Efficiency: +40%."
+ },
+ {
+  "id": "c10",
+  "source": "product: AI Forecasting & Predictive Analytics",
+  "text": "AI Forecasting & Predictive Analytics — Analytics (completed). Time-series forecasting models for inventory, sales, and demand prediction. Key numbers: MAPE: <8%, Horizon: 12 Months."
+ },
+ {
+  "id": "c11",
+  "source": "product: AI Access Management System",
+  "text": "AI Access Management System — Security (completed). Vision-based access control system using facial recognition and behavioral analysis. Key numbers: Accuracy: 99.9%, Latency: <200ms."
+ },
+ {
+  "id": "c12",
+  "source": "product: AI Security Anti-Theft System",
+  "text": "AI Security Anti-Theft System — Security (completed). Real-time anomaly detection for identifying suspicious behavior and potential theft incidents. Key numbers: Detection: Real-time, False Alarms: <2%."
+ },
+ {
+  "id": "c13",
+  "source": "product: AI Shoplifting Detection",
+  "text": "AI Shoplifting Detection — Security, built for Agora (in development). Advanced behavioral analysis system for retail environments to detect and prevent shoplifting in real-time. Key numbers: Status: Beta, Coverage: 100% Aisles."
+ },
+ {
+  "id": "c14",
+  "source": "product: AI Asset Protection System",
+  "text": "AI Asset Protection System — Security, built for Istanbul Hotel (in development). Comprehensive asset tracking and protection system using distributed camera networks. Key numbers: Tracking: Multi-Camera, Alerts: <1s."
+ },
+ {
+  "id": "c15",
+  "source": "product: AI Ticket Syndicate Protection",
+  "text": "AI Ticket Syndicate Protection — Security, built for Babuland (in development). Fraud detection system analyzing purchasing patterns and visual identification to prevent ticket syndication. Key numbers: Fraud Detection: Automated."
+ },
+ {
+  "id": "c16",
+  "source": "product: AI Retail Visitor Analytics",
+  "text": "AI Retail Visitor Analytics — Analytics, built for Gozayaan (in development). Footfall counting, demographic analysis, and dwell time tracking for retail spaces. Key numbers: Insights: Real-time, Accuracy: 95%+."
+ },
+ {
+  "id": "c17",
+  "source": "product: AI POS System",
+  "text": "AI POS System — Computer Vision, built for BRAC Bank (in development). Vision-integrated Point of Sale system for automated item recognition and checkout. Key numbers: Checkout Speed: 3x Faster."
+ },
+ {
+  "id": "c18",
+  "source": "product: AI Share of Voice Analytics",
+  "text": "AI Share of Voice Analytics — Computer Vision, built for BRAC Bank (in development). Visual analytics system for tracking brand presence and share of voice in physical locations. Key numbers: Analysis: Automated."
+ },
+ {
+  "id": "c19",
+  "source": "product: AI Chat Agent / LLM Chatbot (RAG)",
+  "text": "AI Chat Agent / LLM Chatbot (RAG) — NLP & LLM, built for Kazi Farms (completed). Enterprise RAG chatbot operating over a 13,000+ document knowledge base for internal support. Key numbers: Documents: 13,000+, Response Time: <2s, Accuracy: High."
+ },
+ {
+  "id": "c20",
+  "source": "case study: AI Chat Agent / LLM Chatbot (RAG)",
+  "text": "AI Chat Agent / LLM Chatbot (RAG) case study. Problem: Kazi Farms teams were losing hours hunting answers across 13,000+ internal documents — policies, SOPs, operational reports. The task: instant, source-cited answers for employees, without shipping company data to a third party. Impact: 13,000+ documents indexed, <2s response time, 80% less retrieval time."
+ },
+ {
+  "id": "c21",
+  "source": "case study: AI Chat Agent / LLM Chatbot (RAG)",
+  "text": "AI Chat Agent / LLM Chatbot (RAG) — key decisions: hybrid retrieval (BM25 + dense) over pure vector search (exact codes and part numbers die in embedding space); structure-aware chunking over fixed-size chunks (tables and headers carry the meaning — cutting mid-boundary broke retrieval); self-hosted inference over hosted LLM APIs (data control was a hard requirement)."
+ },
+ {
+  "id": "c22",
+  "source": "product: AI Translator System",
+  "text": "AI Translator System — NLP & LLM (in development). Neural machine translation system specialized for Chinese↔Bangla translations. Key numbers: Languages: ZH ↔ BN."
+ },
+ {
+  "id": "c23",
+  "source": "product: AI Chalan Agent & OCR",
+  "text": "AI Chalan Agent & OCR — Document AI, built for Agora (in development). Automated processing of delivery challans using advanced OCR and information extraction. Key numbers: Processing: Automated."
+ },
+ {
+  "id": "c24",
+  "source": "product: GNU Health Implementation",
+  "text": "GNU Health Implementation — Automation (in development). Implementation and AI integration for open-source health and hospital information system. Key numbers: Scale: Enterprise."
+ },
+ {
+  "id": "c25",
+  "source": "about",
+  "text": "Alif Arman started his career soldering circuits and programming microcontrollers. That hardware foundation taught him that the entire system matters, not just the model."
+ },
+ {
+  "id": "c26",
+  "source": "about",
+  "text": "Today Alif leads a team of 7 engineers at Sysnova building AI systems that process 26 camera feeds simultaneously, read Bangla handwriting better than Google OCR, and power enterprise chatbots across 13,000+ document knowledge bases. He makes all architecture decisions — from model selection to whether to deploy on a Jetson Nano or an H100."
+ },
+ {
+  "id": "c27",
+  "source": "about",
+  "text": "Alif's work spans computer vision, NLP, RAG and agentic LLM systems, document AI, and conversational AI. The common thread: he doesn't just build models, he builds products."
+ },
+ {
+  "id": "c28",
+  "source": "experience: Sysnova",
+  "text": "Since Feb 2025 Alif is the lead AI Engineer at Sysnova Information Systems, architecting and deploying the full AI product portfolio and leading a team of 7 engineers. Highlights: 26 camera feeds at 30 FPS with 98% accuracy, Bangla OCR at 92% (beats Google & AWS), RAG chatbot over a 13,000+ document knowledge base, CV security systems for 3 clients, Chinese-Bangla neural machine translation."
+ },
+ {
+  "id": "c29",
+  "source": "experience: Dekko Isho Group",
+  "text": "From Sep 2020 to Feb 2025 Alif worked at Dekko Isho Group, rising from Junior R&D Engineer to Embedded & Machine Learning Engineer: YOLO models on edge devices for factory monitoring, ML inference on Jetson Nano and Raspberry Pi, and leading cross-functional hardware + software teams."
+ },
+ {
+  "id": "c30",
+  "source": "education",
+  "text": "Alif Arman holds a B.Sc. in Electrical & Electronic Engineering from Ahsanullah University of Science and Technology (AUST), class of 2020. Three-time robotics champion (LFR Technomania 18, Project Showcase Code War 18, Roborace Techfiesta 18); VP of the AUST EEE Society."
+ },
+ {
+  "id": "c31",
+  "source": "publication: IEEE 2025",
+  "text": "IEEE 2025 publication: \"Hybrid Deep Learning and Machine Learning Approach for Early Guava Disease Detection and Classification\", IEEE Photonics Society Bangladesh Chapter — computer vision and deep learning applied to agriculture."
+ },
+ {
+  "id": "c32",
+  "source": "publication: Springer 2023",
+  "text": "Springer 2023 publication (TEHI 2023): \"Design and Development of a NLP-Based Assistive Platform to Facilitate Smooth Transition from Bengali Regional to Colloquial Language\" — NLP and Bengali language translation research."
+ },
+ {
+  "id": "c33",
+  "source": "skills",
+  "text": "Stack: PyTorch, TensorFlow/Keras, ONNX, TensorRT, HuggingFace Transformers; YOLO v8/v11/v26, Detectron2, OpenCV; RAG, LangChain, FAISS, ChromaDB, agents, MCP, function calling, fine-tuning; OCR engines, Bangla OCR, table analysis."
+ },
+ {
+  "id": "c34",
+  "source": "skills",
+  "text": "Deployment stack: Docker, Kubernetes, FastAPI, REST APIs, CI/CD, model optimization; AWS (EC2, S3, SageMaker), GCP, on-prem GPU servers with NVIDIA A100/H100; edge computing on NVIDIA Jetson and Raspberry Pi; Python, C++, PostgreSQL."
+ },
+ {
+  "id": "c35",
+  "source": "stats",
+  "text": "Alif has shipped 18+ production AI systems over 6+ years, leads a team of 7 engineers, runs vision on 26 concurrent camera feeds at 30 FPS, and operates RAG over 13,000+ enterprise documents for 7 enterprise clients."
+ },
+ {
+  "id": "c36",
+  "source": "availability",
+  "text": "Alif Arman is open to AI Engineer roles — UAE / KSA onsite (he is relocation-ready) and remote worldwide. Also open to AI consulting, product development, and team collaboration. Best contact: email alifarman.3027@gmail.com or LinkedIn linkedin.com/in/alifarman07. Based in Dhaka, Bangladesh."
+ }
+]

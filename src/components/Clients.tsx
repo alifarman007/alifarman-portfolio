@@ -22,7 +22,7 @@ export default function Clients() {
     <section className="py-24 md:py-32 relative z-10 bg-bg-void/30 horizon-y overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
         
-        <Eyebrow label="09 — CLIENTS" className="mb-16 justify-center" />
+        <Eyebrow label="10 — CLIENTS" className="mb-16 justify-center" />
 
         <div ref={ref} className="flex flex-wrap justify-center items-center gap-x-12 md:gap-x-20 gap-y-12">
           {clients.map((client, i) => (
