@@ -291,7 +291,7 @@ body {
   transition: color 0.4s ease, -webkit-text-stroke-color 0.4s ease;
 }
 .outline-display:hover,
-.outline-display:focus-visible {
+a:focus-visible > .outline-display {
   color: var(--accent);
   -webkit-text-stroke-color: var(--accent);
 }

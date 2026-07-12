@@ -120,7 +120,6 @@ export default function LiveDemo() {
     async (src: string, revoke = false) => {
       if (!session || !ortModule) return;
       setPhase('running');
-      setDetCount(null);
       setFooter('');
       try {
         const img = new Image();
@@ -298,7 +297,7 @@ export default function LiveDemo() {
         )}
 
         {log.length > 0 && phase !== 'idle' && (
-          <div className="rounded-xl border border-border-subtle bg-bg-void/70 px-4 py-3 mb-6 space-y-1">
+          <div aria-live="polite" className="rounded-xl border border-border-subtle bg-bg-void/70 px-4 py-3 mb-6 space-y-1">
             {log.map((line, i) => (
               <div key={`${i}-${line}`} className="font-mono text-[0.75rem] text-text-secondary">
                 <span className="text-accent-dim">{line.slice(0, 1)}</span>
@@ -335,7 +334,7 @@ export default function LiveDemo() {
                 }}
                 onDragLeave={() => setDragOver(false)}
                 onDrop={onDrop}
-                className={`h-16 px-5 rounded-lg border border-dashed flex items-center gap-2 cursor-pointer font-mono text-[0.6875rem] uppercase tracking-wider transition-colors ${
+                className={`h-16 px-5 rounded-lg border border-dashed flex items-center gap-2 cursor-pointer font-mono text-[0.6875rem] uppercase tracking-wider transition-colors focus-within:border-accent focus-within:text-accent focus-within:outline focus-within:outline-2 focus-within:outline-accent ${
                   dragOver
                     ? 'border-accent text-accent bg-accent/5'
                     : 'border-border-active text-text-tertiary hover:border-accent/50 hover:text-text-secondary'
@@ -348,15 +347,18 @@ export default function LiveDemo() {
                   type="file"
                   accept="image/*"
                   className="sr-only"
-                  onChange={(e) => onFile(e.target.files?.[0])}
+                  onChange={(e) => {
+                    onFile(e.target.files?.[0]);
+                    e.target.value = '';
+                  }}
                 />
               </label>
             </div>
 
             <div className="rounded-xl overflow-hidden border border-border-subtle bg-bg-void/50">
-              {detCount === null && phase !== 'running' && (
+              {detCount === null && (
                 <div className="flex items-center justify-center h-48 font-mono text-[0.8125rem] text-text-tertiary">
-                  &gt; pick a preset or drop an image
+                  {phase === 'running' ? '> running inference…' : '> pick a preset or drop an image'}
                 </div>
               )}
               <canvas

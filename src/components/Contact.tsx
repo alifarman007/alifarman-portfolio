@@ -18,8 +18,10 @@ export default function Contact() {
   const [copied, setCopied] = useState(false);
 
   const copyEmail = useCallback(async () => {
+    let ok = false;
     try {
       await navigator.clipboard.writeText(EMAIL);
+      ok = true;
     } catch {
       // Fallback for browsers without the async clipboard API
       const ta = document.createElement('textarea');
@@ -29,11 +31,14 @@ export default function Contact() {
       document.body.appendChild(ta);
       ta.select();
       try {
-        document.execCommand('copy');
+        ok = document.execCommand('copy');
+      } catch {
+        ok = false;
       } finally {
         document.body.removeChild(ta);
       }
     }
+    if (!ok) return;
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
   }, []);
@@ -75,7 +80,7 @@ export default function Contact() {
               }`}
             >
               {copied ? <Check size={14} /> : <Copy size={14} />}
-              {copied ? 'copied' : 'copy'}
+              <span aria-live="polite">{copied ? 'copied' : 'copy'}</span>
             </button>
           </div>
         </motion.div>

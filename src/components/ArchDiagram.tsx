@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
+import { useInView } from 'react-intersection-observer';
 import {
   BarChart3,
   BrainCircuit,
@@ -48,10 +49,13 @@ interface ArchDiagramProps {
 
 export default function ArchDiagram({ nodes, edges, viewBox = '0 0 560 250', className = '' }: ArchDiagramProps) {
   const reduceMotion = useReducedMotion();
+  // Signal-flow loops only run while the diagram is actually on screen.
+  const { ref, inView } = useInView({ threshold: 0.15 });
+  const animate = inView && !reduceMotion;
   const byId = new Map(nodes.map((n) => [n.id, n]));
 
   return (
-    <div className={`overflow-x-auto hide-scrollbar ${className}`}>
+    <div ref={ref} className={`overflow-x-auto hide-scrollbar ${className}`}>
       <svg viewBox={viewBox} className="w-full min-w-[520px]" role="img" aria-label="System architecture diagram">
         {/* Edges (behind nodes) */}
         {edges.map((edge, i) => {
@@ -61,7 +65,7 @@ export default function ArchDiagram({ nodes, edges, viewBox = '0 0 560 250', cla
           const color = TONES[edge.tone ?? 'accent'];
           return (
             <g key={`${edge.from}-${edge.to}`}>
-              {reduceMotion ? (
+              {!animate ? (
                 <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color} strokeWidth="1.2" strokeDasharray="4 6" strokeLinecap="round" opacity={0.4} />
               ) : (
                 <>

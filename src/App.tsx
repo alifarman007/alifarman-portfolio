@@ -37,7 +37,9 @@ function useInitialHashCorrection() {
     let attempts = 0;
     const timer = window.setInterval(() => {
       attempts += 1;
-      const target = document.querySelector<HTMLElement>(hash);
+      // getElementById: arbitrary hashes (OAuth tokens etc.) would make
+      // querySelector throw on every tick.
+      const target = document.getElementById(hash.slice(1));
       if (!target) {
         window.clearInterval(timer);
         return;
@@ -54,9 +56,11 @@ function useInitialHashCorrection() {
 
 function LazyMount({ id, minHeight, children }: { id?: string; minHeight: number; children: ReactNode }) {
   const { ref, inView } = useInView({ triggerOnce: true, rootMargin: '900px 0px' });
+  // The fallback keeps the placeholder height while the chunk downloads, so
+  // slow networks don't collapse the page and cascade-mount every section.
   return (
     <div ref={ref} id={id} style={inView ? undefined : { minHeight }}>
-      {inView ? <Suspense fallback={null}>{children}</Suspense> : null}
+      {inView ? <Suspense fallback={<div style={{ minHeight }} />}>{children}</Suspense> : null}
     </div>
   );
 }
@@ -70,11 +74,12 @@ export default function App() {
     // correction because lazy sections mount and shift layout mid-jump.
     if (reduceMotion) {
       const onClick = (e: MouseEvent) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         const anchor = (e.target as Element | null)?.closest?.('a[href^="#"]');
         if (!anchor) return;
         const href = anchor.getAttribute('href');
         if (!href || href.length < 2) return;
-        const target = document.querySelector<HTMLElement>(href);
+        const target = document.getElementById(href.slice(1));
         if (!target) return;
         e.preventDefault();
         const navHeight = (document.querySelector('header')?.offsetHeight ?? 72) + 8;
@@ -96,11 +101,12 @@ export default function App() {
     rafId = requestAnimationFrame(raf);
 
     const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const anchor = (e.target as Element | null)?.closest?.('a[href^="#"]');
       if (!anchor) return;
       const href = anchor.getAttribute('href');
       if (!href || href.length < 2) return;
-      const target = document.querySelector<HTMLElement>(href);
+      const target = document.getElementById(href.slice(1));
       if (!target) return;
       e.preventDefault();
       const navHeight = (document.querySelector('header')?.offsetHeight ?? 72) + 8;

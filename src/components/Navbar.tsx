@@ -11,13 +11,22 @@ export default function Navbar() {
 
   useEffect(() => {
     // The boot overlay lives in index.html and may finish before React mounts.
-    if ((window as Window & { __bootDone?: boolean }).__bootDone) {
+    // The pulse decays after a few seconds — "fresh" only.
+    let decay = 0;
+    const activate = () => {
       setBootFresh(true);
-      return;
+      decay = window.setTimeout(() => setBootFresh(false), 8000);
+    };
+    if ((window as Window & { __bootDone?: boolean }).__bootDone) {
+      activate();
+      return () => window.clearTimeout(decay);
     }
-    const onBootDone = () => setBootFresh(true);
+    const onBootDone = () => activate();
     window.addEventListener('boot:done', onBootDone);
-    return () => window.removeEventListener('boot:done', onBootDone);
+    return () => {
+      window.removeEventListener('boot:done', onBootDone);
+      window.clearTimeout(decay);
+    };
   }, []);
 
   useEffect(() => {
@@ -44,6 +53,15 @@ export default function Navbar() {
     sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isMobileMenuOpen]);
 
   const navLinks = [
     { name: 'About', href: '#about' },
@@ -113,6 +131,7 @@ export default function Navbar() {
             className="md:hidden text-text-primary"
             onClick={() => setIsMobileMenuOpen(true)}
             aria-label="Open navigation menu"
+            aria-expanded={isMobileMenuOpen}
           >
             <Menu size={24} />
           </button>

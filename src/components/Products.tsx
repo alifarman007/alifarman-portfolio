@@ -9,6 +9,7 @@ export default function Products() {
   const [filter, setFilter] = useState('All');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const modalRef = useRef<HTMLDivElement>(null);
+  const lastFocusRef = useRef<HTMLElement | null>(null);
   const gridRef = useSpotlight<HTMLDivElement>();
 
   const categories = ['All', 'Computer Vision', 'NLP & LLM', 'Document AI', 'Security', 'Analytics', 'Automation'];
@@ -21,13 +22,14 @@ export default function Products() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSelectedProduct(null);
+      // Arrow navigation moves within the currently filtered set
       if (e.key === 'ArrowRight' && selectedProduct) {
-        const currentIndex = products.findIndex(p => p.id === selectedProduct.id);
-        if (currentIndex < products.length - 1) setSelectedProduct(products[currentIndex + 1]);
+        const currentIndex = filteredProducts.findIndex(p => p.id === selectedProduct.id);
+        if (currentIndex !== -1 && currentIndex < filteredProducts.length - 1) setSelectedProduct(filteredProducts[currentIndex + 1]);
       }
       if (e.key === 'ArrowLeft' && selectedProduct) {
-        const currentIndex = products.findIndex(p => p.id === selectedProduct.id);
-        if (currentIndex > 0) setSelectedProduct(products[currentIndex - 1]);
+        const currentIndex = filteredProducts.findIndex(p => p.id === selectedProduct.id);
+        if (currentIndex > 0) setSelectedProduct(filteredProducts[currentIndex - 1]);
       }
       // Trap Tab focus inside the modal while it is open
       if (e.key === 'Tab' && selectedProduct && modalRef.current) {
@@ -51,11 +53,19 @@ export default function Products() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedProduct]);
+  }, [selectedProduct, filter]);
 
-  // Move focus into the modal when it opens
+  // Move focus into the modal when it opens; restore it when it closes
   useEffect(() => {
-    if (selectedProduct) modalRef.current?.focus();
+    if (selectedProduct) {
+      if (!modalRef.current?.contains(document.activeElement)) {
+        lastFocusRef.current = document.activeElement as HTMLElement | null;
+      }
+      modalRef.current?.focus();
+    } else if (lastFocusRef.current) {
+      lastFocusRef.current.focus();
+      lastFocusRef.current = null;
+    }
   }, [selectedProduct]);
 
   // Prevent scrolling when modal is open
@@ -193,6 +203,7 @@ export default function Products() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            data-lenis-prevent
             className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-bg-void/95 backdrop-blur-sm overflow-y-auto"
             onClick={() => setSelectedProduct(null)}
           >
@@ -220,8 +231,9 @@ export default function Products() {
                 <div className="font-mono text-[0.8125rem] text-text-tertiary">
                   {selectedProduct.num} / {products.length.toString().padStart(2, '0')}
                 </div>
-                <button 
+                <button
                   onClick={() => setSelectedProduct(null)}
+                  aria-label="Close case study"
                   className="absolute right-6 top-1/2 -translate-y-1/2 text-text-secondary hover:text-text-primary"
                 >
                   <X size={20} />
@@ -229,7 +241,7 @@ export default function Products() {
               </div>
 
               {/* Modal Content */}
-              <div className="p-6 md:p-10 max-h-[80vh] overflow-y-auto">
+              <div data-lenis-prevent className="p-6 md:p-10 max-h-[80vh] overflow-y-auto">
                 <div className="flex items-center gap-4 mb-4">
                   <div className="w-10 h-10 rounded-lg bg-accent flex items-center justify-center font-mono text-accent-ink text-[1rem] font-bold">
                     {selectedProduct.num}

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Eyebrow, MaskedHeading } from './Reveal';
 import {
@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 
 export default function About() {
+  const reduceMotion = useReducedMotion();
   const { ref, inView } = useInView({
     triggerOnce: true,
     threshold: 0.2,
@@ -109,8 +110,8 @@ export default function About() {
               
               <motion.div
                 className="absolute left-6 right-6 h-px bg-gradient-to-r from-transparent via-accent to-transparent shadow-glow-sm"
-                animate={{ y: [36, 388, 36], opacity: [0.1, 0.75, 0.1] }}
-                transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
+                animate={reduceMotion ? { y: 120, opacity: 0.3 } : { y: [36, 388, 36], opacity: [0.1, 0.75, 0.1] }}
+                transition={reduceMotion ? { duration: 0 } : { duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
               />
 
               <div className="absolute left-5 right-5 top-5 flex items-center justify-between">
