@@ -7,6 +7,18 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
+  const [bootFresh, setBootFresh] = useState(false);
+
+  useEffect(() => {
+    // The boot overlay lives in index.html and may finish before React mounts.
+    if ((window as Window & { __bootDone?: boolean }).__bootDone) {
+      setBootFresh(true);
+      return;
+    }
+    const onBootDone = () => setBootFresh(true);
+    window.addEventListener('boot:done', onBootDone);
+    return () => window.removeEventListener('boot:done', onBootDone);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -52,8 +64,14 @@ export default function Navbar() {
         }`}
       >
         <div className="max-w-[1400px] mx-auto px-5 md:px-10 h-full flex items-center justify-between">
-          <a href="#home" className="font-display font-semibold text-xl tracking-wide text-text-primary">
+          <a href="#home" className="font-display font-semibold text-xl tracking-wide text-text-primary inline-flex items-baseline gap-1.5">
             ALIF ARMAN
+            <span className="relative flex h-[5px] w-[5px]" aria-hidden>
+              {bootFresh && (
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
+              )}
+              <span className="relative inline-flex h-[5px] w-[5px] rounded-full bg-accent" />
+            </span>
           </a>
 
           {/* Desktop Nav */}
@@ -82,7 +100,7 @@ export default function Navbar() {
             <Magnetic className="ml-4">
               <a
                 href="#contact"
-                className="px-5 py-2 rounded-full border border-accent text-accent font-sans font-medium hover:bg-accent hover:text-accent-ink transition-all duration-300 flex items-center gap-2"
+                className="px-5 py-2 rounded-full border border-accent text-accent font-sans font-medium hover:bg-accent hover:text-accent-ink hover:-translate-y-[1px] hover:shadow-glow-sm transition-all duration-300 flex items-center gap-2"
               >
                 <span className="w-2 h-2 rounded-full bg-accent"></span>
                 Contact

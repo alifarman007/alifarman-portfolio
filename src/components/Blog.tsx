@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
+import { Eyebrow, MaskedHeading } from './Reveal';
+import useSpotlight from './useSpotlight';
 import { ArrowRight } from 'lucide-react';
 
 export default function Blog() {
@@ -7,6 +9,7 @@ export default function Blog() {
     triggerOnce: true,
     threshold: 0.2,
   });
+  const spotlightRef = useSpotlight<HTMLDivElement>();
 
   const notes = [
     {
@@ -30,34 +33,27 @@ export default function Blog() {
     <section className="py-24 md:py-32 relative z-10">
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
 
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="font-mono text-[0.8125rem] text-accent tracking-[0.15em] uppercase mb-4"
-        >
-          09 — FIELD NOTES
-        </motion.div>
+        <Eyebrow label="09 — FIELD NOTES" className="mb-4" />
 
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
+        <MaskedHeading
+          lines={['Lessons from', 'Production']}
           className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-text-primary leading-[1.1] tracking-tight mb-16"
-        >
-          Lessons from<br />Production
-        </motion.h2>
+        />
 
-        <div ref={ref} className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div
+          ref={(node) => {
+            ref(node);
+            spotlightRef.current = node;
+          }}
+          className="grid grid-cols-1 md:grid-cols-3 gap-8"
+        >
           {notes.map((note, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.2 + i * 0.1 }}
-              className="glass-card p-8 md:p-10 flex flex-col h-full hover:border-accent/40 transition-colors duration-300"
+              className="glass-card spotlight-card p-8 md:p-10 flex flex-col h-full hover:border-accent/40 transition-colors duration-300"
             >
               <div className="font-mono text-[0.75rem] font-bold text-accent tracking-wider uppercase mb-6">
                 {note.category}
@@ -85,7 +81,7 @@ export default function Blog() {
             href="https://linkedin.com/in/alifarman07"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-sans text-[0.9375rem] font-medium text-accent hover:text-accent-glow transition-colors"
+            className="link-underline inline-flex items-center gap-2 font-sans text-[0.9375rem] font-medium text-accent hover:text-accent-glow transition-colors"
           >
             Full write-ups on LinkedIn <ArrowRight size={16} />
           </a>

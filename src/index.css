@@ -205,6 +205,155 @@ body {
   animation: marquee-reverse 60s linear infinite;
 }
 
+/* ═══ Aurora backdrop — two fixed CSS-only blobs, slow drift ═══ */
+.aurora {
+  position: fixed;
+  width: 720px;
+  height: 720px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+.aurora-a {
+  top: -12%;
+  left: -14%;
+  background: radial-gradient(circle, rgba(6, 214, 160, 0.12) 0%, transparent 70%);
+  animation: aurora-drift-a 80s ease-in-out infinite;
+}
+.aurora-b {
+  bottom: -18%;
+  right: -12%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+  animation: aurora-drift-b 90s ease-in-out infinite;
+}
+@keyframes aurora-drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(14vw, 16vh) scale(1.15); }
+  66% { transform: translate(4vw, 32vh) scale(0.95); }
+}
+@keyframes aurora-drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40% { transform: translate(-12vw, -20vh) scale(1.1); }
+  70% { transform: translate(-3vw, -36vh) scale(0.9); }
+}
+
+/* ═══ Section horizon lines — 1px divider, brightest at center ═══ */
+.horizon-t::before,
+.horizon-y::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-active), transparent);
+}
+.horizon-y::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-active), transparent);
+}
+
+/* ═══ Border spotlight — radial accent ring following the pointer ═══ */
+.spotlight-card {
+  position: relative;
+}
+.spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1px;
+  background: radial-gradient(250px circle at var(--mx, 50%) var(--my, 50%), rgba(6, 214, 160, 0.35), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .spotlight-card:hover::after {
+    opacity: 1;
+  }
+}
+
+/* ═══ Big outline display type (footer) ═══ */
+.outline-display {
+  -webkit-text-stroke: 1px var(--border-active);
+  color: transparent;
+  transition: color 0.4s ease, -webkit-text-stroke-color 0.4s ease;
+}
+.outline-display:hover,
+.outline-display:focus-visible {
+  color: var(--accent);
+  -webkit-text-stroke-color: var(--accent);
+}
+
+/* ═══ Animated inline-link underline ═══ */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+.link-underline:hover::after {
+  transform: scaleX(1);
+}
+
+/* ═══ One-shot gradient shimmer across "ARMAN" after the boot reveal ═══ */
+.arman-shimmer {
+  background: linear-gradient(100deg, var(--accent) 20%, var(--accent-glow) 45%, #FFFFFF 50%, var(--accent-glow) 55%, var(--accent) 80%);
+  background-size: 280% 100%;
+  background-position: 120% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer-sweep 0.9s ease-out forwards;
+}
+.arman-shimmer span {
+  color: transparent !important;
+}
+@keyframes shimmer-sweep {
+  from { background-position: 120% 0; }
+  to { background-position: -60% 0; }
+}
+
+/* ═══ Custom scrollbar ═══ */
+html {
+  scrollbar-color: var(--accent-dim) var(--bg-void);
+  scrollbar-width: thin;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-dim);
+  border-radius: 6px;
+  border: 2px solid var(--bg-void);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
 /* Reduced motion: stop all infinite CSS animations (grain stays, static) */
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
@@ -212,7 +361,10 @@ body {
   .animate-ping,
   .animate-bounce,
   .animate-pulse,
-  .animate-spin {
+  .animate-spin,
+  .aurora-a,
+  .aurora-b,
+  .arman-shimmer {
     animation: none !important;
   }
 }

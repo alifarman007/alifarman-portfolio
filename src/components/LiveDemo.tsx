@@ -273,7 +273,7 @@ export default function LiveDemo() {
             </p>
             <button
               onClick={initialize}
-              className="h-12 px-8 rounded-full bg-accent text-accent-ink font-sans font-semibold flex items-center gap-2 hover:shadow-glow-md transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+              className="h-12 px-8 rounded-full bg-accent text-accent-ink font-sans font-semibold flex items-center gap-2 hover:-translate-y-[1px] hover:shadow-glow-md transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
             >
               <Play size={17} />
               Initialize model

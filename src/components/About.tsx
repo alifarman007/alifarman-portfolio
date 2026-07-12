@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
+import { Eyebrow, MaskedHeading } from './Reveal';
 import {
   BrainCircuit,
   CircuitBoard,
@@ -61,23 +62,12 @@ export default function About() {
           
           {/* Left Column */}
           <div className="lg:col-span-7">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.5 }}
-              className="font-mono text-[0.8125rem] text-accent tracking-[0.15em] uppercase mb-4"
-            >
-              02 — ABOUT
-            </motion.div>
+            <Eyebrow label="02 — ABOUT" className="mb-4" />
 
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.1 }}
+            <MaskedHeading
+              lines={['From Circuits to', 'Neural Networks']}
               className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-text-primary leading-[1.1] tracking-tight mb-8"
-            >
-              From Circuits to<br />Neural Networks
-            </motion.h2>
+            />
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -161,32 +151,22 @@ export default function About() {
                     strokeWidth="0.35"
                     strokeLinecap="round"
                     initial={{ pathLength: 0, opacity: 0 }}
-                    animate={inView ? { pathLength: [0.08, 1, 0.08], opacity: [0.1, 0.7, 0.1] } : {}}
-                    transition={{ duration: 3.4, delay: 0.35 + i * 0.08, repeat: Infinity, ease: 'easeInOut' }}
+                    animate={inView ? { pathLength: 1, opacity: 0.45 } : {}}
+                    transition={{ duration: 1.2, delay: 0.35 + i * 0.08, ease: 'easeOut' }}
                   />
                 ))}
               </svg>
 
-              <motion.div
+              <div
                 className="absolute left-1/2 top-[52%] h-36 w-36 -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-accent/35 bg-bg-primary/85 backdrop-blur-md flex flex-col items-center justify-center shadow-glow-md"
-                animate={{ boxShadow: ['0 0 24px rgba(6,214,160,0.14)', '0 0 46px rgba(6,214,160,0.3)', '0 0 24px rgba(6,214,160,0.14)'] }}
-                transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
               >
-                <motion.div
-                  className="absolute inset-3 rounded-xl border border-dashed border-accent/20"
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
-                />
+                <div className="absolute inset-3 rounded-xl border border-dashed border-accent/20" />
                 <CircuitBoard size={42} className="relative z-10 text-accent mb-3" strokeWidth={1.5} />
                 <div className="relative z-10 font-mono text-[0.7rem] text-text-primary tracking-[0.2em] uppercase">Engineer</div>
                 <div className="relative z-10 mt-2 h-1 w-16 overflow-hidden rounded-full bg-bg-surface">
-                  <motion.div
-                    className="h-full rounded-full bg-gradient-to-r from-accent via-blue to-amber"
-                    animate={{ x: ['-75%', '85%', '-75%'] }}
-                    transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-                  />
+                  <div className="h-full w-2/3 rounded-full bg-gradient-to-r from-accent via-blue to-amber" />
                 </div>
-              </motion.div>
+              </div>
 
               {workbenchNodes.map((node, i) => {
                 const Icon = node.icon;
@@ -200,8 +180,8 @@ export default function About() {
                   <motion.div
                     className="h-14 w-16 rounded-xl border border-accent/30 bg-bg-primary/75 backdrop-blur-sm flex flex-col items-center justify-center gap-1"
                     initial={{ opacity: 0, scale: 0.8 }}
-                    animate={inView ? { opacity: 1, scale: [1, 1.08, 1], y: [0, i % 2 === 0 ? -5 : 5, 0] } : {}}
-                    transition={{ duration: 3.2, delay: 0.5 + node.delay, repeat: Infinity, ease: 'easeInOut' }}
+                    animate={inView ? { opacity: 1, scale: 1 } : {}}
+                    transition={{ duration: 0.45, delay: 0.5 + node.delay, ease: 'easeOut' }}
                   >
                     <Icon size={16} className={node.tone} />
                     <span className="font-mono text-[0.55rem] text-text-tertiary uppercase tracking-[0.1em]">{node.label}</span>
@@ -210,13 +190,9 @@ export default function About() {
                 );
               })}
 
-              <motion.div
-                className="absolute left-1/2 top-[31%] -translate-x-1/2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1 font-mono text-[0.62rem] text-accent uppercase tracking-[0.16em]"
-                animate={{ opacity: [0.45, 1, 0.45] }}
-                transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-              >
+              <div className="absolute left-1/2 top-[31%] -translate-x-1/2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1 font-mono text-[0.62rem] text-accent uppercase tracking-[0.16em]">
                 model loop
-              </motion.div>
+              </div>
 
               <div className="absolute inset-x-5 bottom-5 rounded-xl border border-border-subtle bg-bg-primary/80 backdrop-blur-md overflow-hidden">
                 <div className="flex items-center justify-between border-b border-border-subtle px-3 py-2">
@@ -232,11 +208,7 @@ export default function About() {
                     <div key={line} className="flex items-center gap-2">
                       <span className="font-mono text-[0.65rem] text-text-tertiary">0{i + 1}</span>
                       <span className="font-mono text-[0.65rem] text-text-secondary whitespace-nowrap">{line}</span>
-                      <motion.div
-                        className="h-1.5 flex-1 rounded-full bg-gradient-to-r from-accent/70 to-blue/70"
-                        animate={{ opacity: [0.35, 1, 0.35] }}
-                        transition={{ duration: 2.4, delay: i * 0.35, repeat: Infinity, ease: 'easeInOut' }}
-                      />
+                      <div className="h-1.5 flex-1 rounded-full bg-gradient-to-r from-accent/70 to-blue/70 opacity-70" />
                     </div>
                   ))}
                 </div>

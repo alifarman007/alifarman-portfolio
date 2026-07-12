@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
+import { Eyebrow, MaskedHeading } from './Reveal';
 
 export default function TechStack() {
   const { ref, inView } = useInView({
@@ -58,28 +59,15 @@ export default function TechStack() {
   };
 
   return (
-    <section className="py-24 md:py-32 relative z-10 bg-bg-void/50 border-y border-border-subtle">
+    <section className="py-24 md:py-32 relative z-10 bg-bg-void/50 horizon-y">
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
         
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="font-mono text-[0.8125rem] text-accent tracking-[0.15em] uppercase mb-4 text-center"
-        >
-          05 — SKILLS
-        </motion.div>
+        <Eyebrow label="05 — SKILLS" className="mb-4 justify-center" />
 
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
+        <MaskedHeading
+          lines={['Technologies &', 'Infrastructure']}
           className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-text-primary leading-[1.1] tracking-tight mb-16 text-center"
-        >
-          Technologies &<br />Infrastructure
-        </motion.h2>
+        />
 
         <motion.div
           ref={ref}

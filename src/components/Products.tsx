@@ -1,12 +1,15 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { products, Product } from '../data/products';
+import { Eyebrow, MaskedHeading } from './Reveal';
+import useSpotlight from './useSpotlight';
 import { X, ArrowRight, ArrowLeft } from 'lucide-react';
 
 export default function Products() {
   const [filter, setFilter] = useState('All');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const modalRef = useRef<HTMLDivElement>(null);
+  const gridRef = useSpotlight<HTMLDivElement>();
 
   const categories = ['All', 'Computer Vision', 'NLP & LLM', 'Document AI', 'Security', 'Analytics', 'Automation'];
 
@@ -69,25 +72,12 @@ export default function Products() {
     <section className="py-24 md:py-32 relative z-10">
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
         
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="font-mono text-[0.8125rem] text-accent tracking-[0.15em] uppercase mb-4"
-        >
-          04 — PRODUCTS
-        </motion.div>
+        <Eyebrow label="04 — PRODUCTS" className="mb-4" />
 
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
+        <MaskedHeading
+          lines={["AI Systems I've", 'Built & Deployed']}
           className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-text-primary leading-[1.1] tracking-tight mb-12"
-        >
-          AI Systems I've<br />Built & Deployed
-        </motion.h2>
+        />
 
         {/* Filters */}
         <div className="flex overflow-x-auto hide-scrollbar gap-3 mb-12 pb-4 sticky top-[60px] md:top-[72px] z-30 bg-bg-primary/90 backdrop-blur-md pt-4">
@@ -95,27 +85,35 @@ export default function Products() {
             <button
               key={cat}
               onClick={() => setFilter(cat)}
-              className={`whitespace-nowrap px-5 py-2 rounded-full font-sans text-[0.875rem] transition-all duration-300 border ${
+              className={`relative whitespace-nowrap px-5 py-2 rounded-full font-sans text-[0.875rem] transition-colors duration-300 border ${
                 filter === cat
-                  ? 'bg-accent border-accent text-accent-ink font-semibold shadow-glow-sm'
+                  ? 'border-accent text-accent-ink font-semibold'
                   : 'bg-transparent border-border-subtle text-text-caption hover:border-accent/50 hover:text-text-primary'
               }`}
             >
-              {cat} {cat === 'All' && `(${products.length}+)`}
+              {filter === cat && (
+                <motion.span
+                  layoutId="filter-pill"
+                  className="absolute inset-0 rounded-full bg-accent shadow-glow-sm"
+                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                />
+              )}
+              <span className="relative z-10">
+                {cat} {cat === 'All' && `(${products.length}+)`}
+              </span>
             </button>
           ))}
         </div>
 
         {/* Product Grid */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence>
-            {filteredProducts.map((product) => (
+        <motion.div layout ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <AnimatePresence mode="popLayout">
+            {filteredProducts.map((product, gridIndex) => (
               <motion.div
                 layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.3 }}
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1, transition: { duration: 0.3, delay: gridIndex * 0.03 } }}
+                exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.2 } }}
                 key={product.id}
                 onClick={() => setSelectedProduct(product)}
                 onKeyDown={(e) => {
@@ -127,7 +125,7 @@ export default function Products() {
                 role="button"
                 tabIndex={0}
                 aria-label={`Open case study: ${product.title}`}
-                className="glass-card p-6 flex flex-col h-full cursor-pointer group hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-card-hover transition-all duration-300"
+                className="glass-card spotlight-card p-6 flex flex-col h-full cursor-pointer group hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-card-hover transition-all duration-300"
               >
                 <div className="flex justify-between items-start mb-6">
                   <div className="w-8 h-8 rounded-md bg-accent flex items-center justify-center font-mono text-accent-ink text-[0.875rem] font-bold">

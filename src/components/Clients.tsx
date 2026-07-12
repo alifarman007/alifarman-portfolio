@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
+import { Eyebrow } from './Reveal';
 
 export default function Clients() {
   const { ref, inView } = useInView({
@@ -18,18 +19,10 @@ export default function Clients() {
   ];
 
   return (
-    <section className="py-24 md:py-32 relative z-10 bg-bg-void/30 border-y border-border-subtle overflow-hidden">
+    <section className="py-24 md:py-32 relative z-10 bg-bg-void/30 horizon-y overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
         
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="font-mono text-[0.8125rem] text-accent tracking-[0.15em] uppercase mb-16 text-center"
-        >
-          08 — CLIENTS
-        </motion.div>
+        <Eyebrow label="08 — CLIENTS" className="mb-16 justify-center" />
 
         <div ref={ref} className="flex flex-wrap justify-center items-center gap-x-12 md:gap-x-20 gap-y-12">
           {clients.map((client, i) => (

@@ -1,19 +1,32 @@
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown, Download } from 'lucide-react';
 import { stats } from '../data/stats';
-import AIEngineerWorkbench from './hero/AIEngineerWorkbench';
 import AvailabilityChip from './AvailabilityChip';
 import Magnetic from './Magnetic';
+
+// The workbench visual fades in at ~0.7s anyway — loading it as its own
+// chunk keeps its render work off the critical path.
+const AIEngineerWorkbench = lazy(() => import('./hero/AIEngineerWorkbench'));
 
 export default function Hero() {
   const nameFirst = "ALIF".split("");
   const nameLast = "ARMAN".split("");
+  const [shimmer, setShimmer] = useState(false);
+
+  useEffect(() => {
+    // The boot overlay lives in index.html and may finish before React mounts.
+    if ((window as Window & { __bootDone?: boolean }).__bootDone) {
+      setShimmer(true);
+      return;
+    }
+    const onBootDone = () => setShimmer(true);
+    window.addEventListener('boot:done', onBootDone);
+    return () => window.removeEventListener('boot:done', onBootDone);
+  }, []);
 
   return (
     <section id="home" className="relative min-h-screen flex flex-col justify-center overflow-hidden pt-20">
-      {/* Ambient Glow */}
-      <div className="absolute top-1/4 -left-1/4 w-[500px] h-[500px] rounded-full bg-[radial-gradient(circle,rgba(6,214,160,0.12)_0%,transparent_70%)] blur-[60px] pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-1/4 w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,rgba(6,214,160,0.08)_0%,transparent_70%)] blur-[80px] pointer-events-none" />
 
       <div className="max-w-[1400px] mx-auto px-5 md:px-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
 
@@ -52,7 +65,7 @@ export default function Hero() {
                   </motion.span>
                 ))}
               </div>
-              <div className="flex">
+              <div className={`flex ${shimmer ? 'arman-shimmer' : ''}`}>
                 {nameLast.map((letter, i) => (
                   <motion.span
                     key={`last-${i}`}
@@ -68,10 +81,12 @@ export default function Hero() {
             </div>
           </h1>
 
+          {/* Transform-only entrance: this paragraph is the LCP element — an
+              opacity fade would delay LCP by the animation length. */}
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
+            initial={{ y: 14 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.45, delay: 0.28 }}
             className="font-sans text-[1.125rem] text-text-secondary leading-[1.7] max-w-xl mb-10"
           >
             I architect and deploy production AI systems that see, read,
@@ -89,7 +104,7 @@ export default function Hero() {
             <Magnetic>
               <a
                 href="#products"
-                className="h-12 px-8 rounded-full bg-accent text-accent-ink font-sans font-semibold flex items-center gap-2 hover:shadow-glow-md transition-all duration-300"
+                className="h-12 px-8 rounded-full bg-accent text-accent-ink font-sans font-semibold flex items-center gap-2 hover:-translate-y-[1px] hover:shadow-glow-md transition-all duration-300"
               >
                 <span className="w-2 h-2 rounded-full bg-accent-ink"></span>
                 Explore My Work
@@ -100,7 +115,7 @@ export default function Hero() {
                 href="/resume/Alif-Arman-AI-Engineer.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-12 px-8 rounded-full bg-transparent border border-accent text-accent font-sans font-medium flex items-center gap-2 hover:bg-accent/10 transition-all duration-300"
+                className="h-12 px-8 rounded-full bg-transparent border border-accent text-accent font-sans font-medium flex items-center gap-2 hover:bg-accent/10 hover:-translate-y-[1px] hover:shadow-glow-sm transition-all duration-300"
               >
                 <Download size={18} />
                 Download Resume
@@ -116,7 +131,9 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.7 }}
           className="lg:col-span-5 relative h-[400px] lg:h-[600px] w-full flex items-center justify-center"
         >
-          <AIEngineerWorkbench />
+          <Suspense fallback={null}>
+            <AIEngineerWorkbench />
+          </Suspense>
         </motion.div>
       </div>
 
@@ -142,7 +159,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1.1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-text-tertiary animate-bounce"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-text-tertiary"
       >
         <ArrowDown size={20} />
       </motion.div>

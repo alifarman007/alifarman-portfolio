@@ -1,6 +1,7 @@
 import { Suspense, lazy } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
+import { Eyebrow, MaskedHeading } from './Reveal';
 
 // The interactive demo (and everything it imports) stays out of the main
 // bundle; it is only fetched when the section approaches the viewport.
@@ -13,25 +14,12 @@ export default function LiveDemoSection() {
   return (
     <section id="demo" className="py-24 md:py-32 relative z-10">
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="font-mono text-[0.8125rem] text-accent tracking-[0.15em] uppercase mb-4"
-        >
-          06 — LIVE DEMO
-        </motion.div>
+        <Eyebrow label="06 — LIVE DEMO" className="mb-4" />
 
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
+        <MaskedHeading
+          lines={['Run my work.', 'Right here.']}
           className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-text-primary leading-[1.1] tracking-tight mb-6"
-        >
-          Run my work.<br />Right here.
-        </motion.h2>
+        />
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}

@@ -1,36 +1,67 @@
-import { motion } from 'framer-motion';
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import { motion, useReducedMotion, useSpring } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
 import ArchDiagram from './ArchDiagram';
+import { Eyebrow, MaskedHeading } from './Reveal';
+import useSpotlight from './useSpotlight';
 import { products } from '../data/products';
+
+/** Spring tilt clamped to 3.5deg — flagship diagrams only, desktop only. */
+function TiltCard({ children }: { children: ReactNode }) {
+  const reduceMotion = useReducedMotion();
+  const [canHover, setCanHover] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const rotateX = useSpring(0, { stiffness: 160, damping: 20 });
+  const rotateY = useSpring(0, { stiffness: 160, damping: 20 });
+
+  useEffect(() => {
+    setCanHover(window.matchMedia('(hover: hover)').matches);
+  }, []);
+
+  const active = canHover && !reduceMotion;
+
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (!active || !ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    rotateX.set(Math.max(-3.5, Math.min(3.5, -py * 7)));
+    rotateY.set(Math.max(-3.5, Math.min(3.5, px * 7)));
+  };
+
+  const reset = () => {
+    rotateX.set(0);
+    rotateY.set(0);
+  };
+
+  return (
+    <motion.div
+      ref={ref}
+      style={active ? { rotateX, rotateY, transformPerspective: 900 } : undefined}
+      onPointerMove={active ? onPointerMove : undefined}
+      onPointerLeave={active ? reset : undefined}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 export default function FlagshipWork() {
   const flagships = products.filter((p) => p.flagship && p.caseStudy);
+  const rowsRef = useSpotlight<HTMLDivElement>();
 
   return (
-    <section id="work" className="py-24 md:py-32 relative z-10">
+    <section className="py-24 md:py-32 relative z-10">
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
 
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="font-mono text-[0.8125rem] text-accent tracking-[0.15em] uppercase mb-4"
-        >
-          01 — SELECTED WORK
-        </motion.div>
+        <Eyebrow label="01 — SELECTED WORK" className="mb-4" />
 
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
+        <MaskedHeading
+          lines={['Three systems,', 'end to end.']}
           className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-text-primary leading-[1.1] tracking-tight mb-20"
-        >
-          Three systems,<br />end to end.
-        </motion.h2>
+        />
 
-        <div className="flex flex-col gap-24 md:gap-32">
+        <div ref={rowsRef} className="flex flex-col gap-24 md:gap-32">
           {flagships.map((product, i) => {
             const cs = product.caseStudy!;
             const flip = i % 2 === 1;
@@ -93,7 +124,7 @@ export default function FlagshipWork() {
 
                   <a
                     href="#products"
-                    className="inline-flex items-center gap-2 font-sans text-[0.875rem] font-medium text-accent hover:text-accent-glow transition-colors"
+                    className="link-underline inline-flex items-center gap-2 font-sans text-[0.875rem] font-medium text-accent hover:text-accent-glow transition-colors"
                   >
                     View in all systems <ArrowDown size={15} />
                   </a>
@@ -101,13 +132,15 @@ export default function FlagshipWork() {
 
                 {/* Diagram column */}
                 <div className={flip ? 'lg:order-1' : ''}>
-                  <div className="glass-card p-4 md:p-6">
-                    <div className="flex items-center justify-between border-b border-border-subtle pb-3 mb-4 font-mono text-[0.6875rem] text-text-tertiary uppercase tracking-wider">
-                      <span>architecture</span>
-                      <span className="text-accent-dim">NDA-safe</span>
+                  <TiltCard>
+                    <div className="glass-card spotlight-card p-4 md:p-6">
+                      <div className="flex items-center justify-between border-b border-border-subtle pb-3 mb-4 font-mono text-[0.6875rem] text-text-tertiary uppercase tracking-wider">
+                        <span>architecture</span>
+                        <span className="text-accent-dim">NDA-safe</span>
+                      </div>
+                      <ArchDiagram nodes={cs.architecture.nodes} edges={cs.architecture.edges} />
                     </div>
-                    <ArchDiagram nodes={cs.architecture.nodes} edges={cs.architecture.edges} />
-                  </div>
+                  </TiltCard>
                 </div>
               </motion.article>
             );

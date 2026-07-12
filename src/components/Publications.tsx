@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
+import { Eyebrow, MaskedHeading } from './Reveal';
+import useSpotlight from './useSpotlight';
 import { ExternalLink } from 'lucide-react';
 
 export default function Publications() {
@@ -7,6 +9,7 @@ export default function Publications() {
     triggerOnce: true,
     threshold: 0.2,
   });
+  const spotlightRef = useSpotlight<HTMLDivElement>();
 
   const pubs = [
     {
@@ -31,27 +34,20 @@ export default function Publications() {
     <section className="py-24 md:py-32 relative z-10">
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
         
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="font-mono text-[0.8125rem] text-accent tracking-[0.15em] uppercase mb-4"
-        >
-          07 — PUBLICATIONS
-        </motion.div>
+        <Eyebrow label="07 — PUBLICATIONS" className="mb-4" />
 
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
+        <MaskedHeading
+          lines={['Research &', 'Academic Work']}
           className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-text-primary leading-[1.1] tracking-tight mb-16"
-        >
-          Research &<br />Academic Work
-        </motion.h2>
+        />
 
-        <div ref={ref} className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div
+          ref={(node) => {
+            ref(node);
+            spotlightRef.current = node;
+          }}
+          className="grid grid-cols-1 lg:grid-cols-2 gap-8"
+        >
           {pubs.map((pub, i) => {
             const CardWrapper = pub.link !== '#' ? motion.a : motion.div;
             const wrapperProps = pub.link !== '#' ? { href: pub.link, target: "_blank", rel: "noopener noreferrer" } : {};
@@ -63,7 +59,7 @@ export default function Publications() {
                 initial={{ opacity: 0, x: i === 0 ? -30 : 30 }}
                 animate={inView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.2 + i * 0.1 }}
-                className={`glass-card p-8 md:p-10 flex flex-col h-full group transition-all duration-300 ${pub.link !== '#' ? 'hover:-translate-y-2 hover:border-accent/40 hover:shadow-card-hover cursor-pointer' : ''}`}
+                className={`glass-card spotlight-card p-8 md:p-10 flex flex-col h-full group transition-all duration-300 ${pub.link !== '#' ? 'hover:-translate-y-2 hover:border-accent/40 hover:shadow-card-hover cursor-pointer' : ''}`}
               >
                 <div className="flex justify-between items-start mb-6">
                   <div className="font-mono text-[0.875rem] font-bold text-accent tracking-wider uppercase">

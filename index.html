@@ -21,6 +21,56 @@
     <meta name="theme-color" content="#0A0E1A" />
     <link rel="preload" href="/fonts/clash-display-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Boot-sequence gate: once per session, never under reduced motion.
+      (function () {
+        try {
+          if (
+            !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+            !window.sessionStorage.getItem('boot-played')
+          ) {
+            window.sessionStorage.setItem('boot-played', '1');
+            document.documentElement.setAttribute('data-boot', '1');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      /* First-visit boot overlay — static HTML so it paints before the app JS.
+         Purely visual (pointer-events: none); the hero renders beneath it. */
+      #boot-overlay { display: none; }
+      html[data-boot] #boot-overlay {
+        display: flex;
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: #050810;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        animation: boot-wipe 0.3s cubic-bezier(0.76, 0, 0.24, 1) 0.72s forwards;
+      }
+      html[data-boot].boot-skip #boot-overlay {
+        animation-delay: 0s;
+        animation-duration: 0.18s;
+      }
+      #boot-overlay .bl {
+        display: block;
+        overflow: hidden;
+        white-space: nowrap;
+        width: 0;
+        font-family: 'JetBrains Mono', Consolas, monospace;
+        font-size: 0.875rem;
+        letter-spacing: 0.05em;
+        line-height: 1.9;
+        color: #06D6A0;
+        animation: boot-type 0.22s steps(28, end) forwards;
+      }
+      #boot-overlay .bl:nth-child(2) { animation-delay: 0.25s; }
+      #boot-overlay .bl:nth-child(3) { animation-delay: 0.5s; }
+      @keyframes boot-type { to { width: 100%; } }
+      @keyframes boot-wipe { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+    </style>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script type="application/ld+json">
       {
@@ -41,6 +91,43 @@
     </script>
   </head>
   <body>
+    <!-- Keep the systems count in sync with src/data/products.ts -->
+    <div id="boot-overlay" aria-hidden="true">
+      <div>
+        <span class="bl">&gt; initializing neural interface</span>
+        <span class="bl">&gt; loading 18 production systems</span>
+        <span class="bl">&gt; ready.</span>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var el = document.getElementById('boot-overlay');
+        if (!el) return;
+        if (!document.documentElement.hasAttribute('data-boot')) {
+          el.remove();
+          return;
+        }
+        var done = false;
+        function skip() {
+          document.documentElement.classList.add('boot-skip');
+        }
+        function finish() {
+          if (done) return;
+          done = true;
+          el.remove();
+          window.removeEventListener('pointerdown', skip);
+          window.removeEventListener('keydown', skip);
+          window.__bootDone = true;
+          window.dispatchEvent(new CustomEvent('boot:done'));
+        }
+        window.addEventListener('pointerdown', skip);
+        window.addEventListener('keydown', skip);
+        el.addEventListener('animationend', function (e) {
+          if (e.target === el) finish();
+        });
+        setTimeout(finish, 1400);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

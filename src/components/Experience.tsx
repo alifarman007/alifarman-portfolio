@@ -1,11 +1,14 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
+import { Eyebrow, MaskedHeading } from './Reveal';
+import useSpotlight from './useSpotlight';
 
 export default function Experience() {
   const { ref, inView } = useInView({
     triggerOnce: true,
     threshold: 0.1,
   });
+  const spotlightRef = useSpotlight<HTMLDivElement>();
 
   const experiences = [
     {
@@ -70,27 +73,20 @@ export default function Experience() {
   return (
     <section className="py-24 md:py-32 relative z-10 bg-bg-void/30">
       <div className="max-w-[1000px] mx-auto px-5 md:px-10">
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="font-mono text-[0.8125rem] text-accent tracking-[0.15em] uppercase mb-4 text-center md:text-left"
-        >
-          03 — EXPERIENCE
-        </motion.div>
+        <Eyebrow label="03 — EXPERIENCE" className="mb-4 justify-center md:justify-start" />
 
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
+        <MaskedHeading
+          lines={["Where I've Built"]}
           className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-text-primary leading-[1.1] tracking-tight mb-16 text-center md:text-left"
-        >
-          Where I've Built
-        </motion.h2>
+        />
 
-        <div ref={ref} className="relative">
+        <div
+          ref={(node) => {
+            ref(node);
+            spotlightRef.current = node;
+          }}
+          className="relative"
+        >
           {/* Vertical Line */}
           <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-accent to-amber -translate-x-1/2 opacity-20" />
           
@@ -124,7 +120,7 @@ export default function Experience() {
                   transition={{ duration: 0.5, delay: 0.2 }}
                   className={`ml-12 md:ml-0 md:w-1/2 ${i % 2 === 0 ? 'md:pl-12' : 'md:pr-12'}`}
                 >
-                  <div className="glass-card p-6 md:p-8 hover:border-accent/30 transition-colors duration-300">
+                  <div className="glass-card spotlight-card p-6 md:p-8 hover:border-accent/30 transition-colors duration-300">
                     <div className="font-mono text-[0.75rem] text-text-tertiary mb-2">{exp.date}</div>
                     <h3 className="font-display text-[1.25rem] font-semibold text-text-primary mb-1">{exp.company}</h3>
                     <div className="font-sans text-[1rem] text-accent font-medium mb-4">{exp.role}</div>

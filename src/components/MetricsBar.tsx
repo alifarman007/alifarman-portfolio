@@ -19,7 +19,7 @@ export default function MetricsBar() {
   ];
 
   return (
-    <section className="w-full py-12 border-y border-border-subtle bg-bg-elevated/50 backdrop-blur-md relative z-20">
+    <section className="w-full py-12 horizon-y bg-bg-elevated/50 backdrop-blur-md relative z-20">
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
         <div
           ref={ref}
@@ -27,7 +27,8 @@ export default function MetricsBar() {
         >
           {metrics.map((metric, i) => (
             <div key={i} className="flex flex-col items-center justify-center text-center pt-8 lg:pt-0 first:pt-0">
-              <div className="font-display text-4xl md:text-5xl font-bold text-accent mb-2">
+              <span className="block h-[2px] w-5 bg-accent mb-3" aria-hidden />
+              <div className="font-display text-4xl md:text-5xl font-bold text-accent mb-2 [font-variant-numeric:tabular-nums]">
                 {reduceMotion ? (
                   metric.num
                 ) : inView ? (

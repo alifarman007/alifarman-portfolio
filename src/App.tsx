@@ -12,13 +12,13 @@ import CursorGlow from './components/CursorGlow';
 import ScrollProgress from './components/ScrollProgress';
 import Hero from './components/Hero';
 import MetricsBar from './components/MetricsBar';
-import FlagshipWork from './components/FlagshipWork';
 import LiveDemoSection from './components/LiveDemoSection';
 import Footer from './components/Footer';
 
 // Below-fold sections load as separate chunks when they approach the viewport.
 // The wrapper div permanently owns the anchor id, so #links and the navbar
 // observer work before the section's code has loaded.
+const FlagshipWork = lazy(() => import('./components/FlagshipWork'));
 const About = lazy(() => import('./components/About'));
 const Experience = lazy(() => import('./components/Experience'));
 const Products = lazy(() => import('./components/Products'));
@@ -27,6 +27,30 @@ const Publications = lazy(() => import('./components/Publications'));
 const Clients = lazy(() => import('./components/Clients'));
 const Blog = lazy(() => import('./components/Blog'));
 const Contact = lazy(() => import('./components/Contact'));
+
+/** Direct /#hash loads jump before lazy sections mount; keep re-aligning
+ *  until the layout beneath the target settles. */
+function useInitialHashCorrection() {
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash || hash.length < 2) return;
+    let attempts = 0;
+    const timer = window.setInterval(() => {
+      attempts += 1;
+      const target = document.querySelector<HTMLElement>(hash);
+      if (!target) {
+        window.clearInterval(timer);
+        return;
+      }
+      const navHeight = (document.querySelector('header')?.offsetHeight ?? 72) + 8;
+      const delta = target.getBoundingClientRect().top - navHeight;
+      if (Math.abs(delta) > 4) window.scrollBy(0, delta);
+      else if (attempts >= 4) window.clearInterval(timer);
+      if (attempts >= 14) window.clearInterval(timer);
+    }, 300);
+    return () => window.clearInterval(timer);
+  }, []);
+}
 
 function LazyMount({ id, minHeight, children }: { id?: string; minHeight: number; children: ReactNode }) {
   const { ref, inView } = useInView({ triggerOnce: true, rootMargin: '900px 0px' });
@@ -39,10 +63,29 @@ function LazyMount({ id, minHeight, children }: { id?: string; minHeight: number
 
 export default function App() {
   const reduceMotion = useReducedMotion();
+  useInitialHashCorrection();
 
   useEffect(() => {
-    // Reduced motion: fall back to native scroll (anchor jumps still work).
-    if (reduceMotion) return;
+    // Reduced motion: native scroll, but anchor jumps still need drift
+    // correction because lazy sections mount and shift layout mid-jump.
+    if (reduceMotion) {
+      const onClick = (e: MouseEvent) => {
+        const anchor = (e.target as Element | null)?.closest?.('a[href^="#"]');
+        if (!anchor) return;
+        const href = anchor.getAttribute('href');
+        if (!href || href.length < 2) return;
+        const target = document.querySelector<HTMLElement>(href);
+        if (!target) return;
+        e.preventDefault();
+        const navHeight = (document.querySelector('header')?.offsetHeight ?? 72) + 8;
+        const jump = () => window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY - navHeight);
+        jump();
+        window.setTimeout(jump, 500);
+        window.setTimeout(jump, 1100);
+      };
+      document.addEventListener('click', onClick);
+      return () => document.removeEventListener('click', onClick);
+    }
 
     const lenis = new Lenis();
     let rafId = 0;
@@ -83,7 +126,9 @@ export default function App() {
     <div className="min-h-screen bg-bg-primary text-text-primary font-sans selection:bg-accent/30 selection:text-accent-glow relative">
       <div className="grain pointer-events-none z-[100]"></div>
       <div className="fixed inset-0 dot-grid pointer-events-none z-0"></div>
-      
+      <div className="aurora aurora-a" aria-hidden></div>
+      <div className="aurora aurora-b" aria-hidden></div>
+
       <ScrollProgress />
       <CursorGlow />
       <Navbar />
@@ -91,7 +136,7 @@ export default function App() {
       <main className="relative z-10 flex flex-col">
         <Hero />
         <MetricsBar />
-        <FlagshipWork />
+        <LazyMount id="work" minHeight={2400}><FlagshipWork /></LazyMount>
         <LazyMount id="about" minHeight={900}><About /></LazyMount>
         <LazyMount id="experience" minHeight={1500}><Experience /></LazyMount>
         <LazyMount id="products" minHeight={2000}><Products /></LazyMount>
