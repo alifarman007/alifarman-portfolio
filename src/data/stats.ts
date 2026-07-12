@@ -7,4 +7,5 @@ export const stats = {
   teamSize: 7,
   enterpriseClients: 7, // matches the Clients.tsx list
   cameraFeeds: 26,
+  docsInRag: 13000,
 };

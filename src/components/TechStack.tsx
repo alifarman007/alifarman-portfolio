@@ -19,7 +19,7 @@ export default function TechStack() {
     },
     {
       name: 'NLP & LLMs',
-      skills: ['RAG', 'LangChain', 'FAISS', 'ChromaDB', 'Fine-tuning', 'Prompt Engineering']
+      skills: ['RAG', 'LangChain', 'FAISS', 'ChromaDB', 'Agents', 'MCP', 'Function Calling', 'Fine-tuning', 'Prompt Engineering']
     },
     {
       name: 'DOCUMENT AI',

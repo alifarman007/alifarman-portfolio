@@ -89,9 +89,9 @@ export default function Hero() {
             transition={{ duration: 0.45, delay: 0.28 }}
             className="font-sans text-[1.125rem] text-text-secondary leading-[1.7] max-w-xl mb-10"
           >
-            I architect and deploy production AI systems that see, read,
-            understand, and decide — from edge devices to GPU clusters.
-            {' '}{stats.systemsBuilt}+ shipped products. {stats.yearsBuilding}+ years.
+            I architect and deploy production AI systems that see, read, reason,
+            and act — from RAG agents over 13,000+ documents to vision at the edge.
+            {' '}{stats.systemsBuilt}+ shipped systems. {stats.yearsBuilding}+ years.
             Leading a team of {stats.teamSize}.
           </motion.p>
 
@@ -149,8 +149,8 @@ export default function Hero() {
           <span className="font-mono text-[0.75rem] text-text-tertiary mx-4">YOLO v8/v11/v26 • DETECTRON2 • PyTorch • TensorFlow • OpenCV • TensorRT • ONNX • FAISS • YOLO v8/v11/v26 • DETECTRON2 • PyTorch • TensorFlow • OpenCV • TensorRT • ONNX • FAISS •</span>
         </div>
         <div className="flex whitespace-nowrap animate-marquee-reverse w-max">
-          <span className="font-mono text-[0.75rem] text-text-tertiary mx-4">DOCKER • KUBERNETES • AWS • NVIDIA A100 • JETSON NANO • LANGCHAIN • RAG • FastAPI • DOCKER • KUBERNETES • AWS • NVIDIA A100 • JETSON NANO • LANGCHAIN • RAG • FastAPI •</span>
-          <span className="font-mono text-[0.75rem] text-text-tertiary mx-4">DOCKER • KUBERNETES • AWS • NVIDIA A100 • JETSON NANO • LANGCHAIN • RAG • FastAPI • DOCKER • KUBERNETES • AWS • NVIDIA A100 • JETSON NANO • LANGCHAIN • RAG • FastAPI •</span>
+          <span className="font-mono text-[0.75rem] text-text-tertiary mx-4">DOCKER • KUBERNETES • AWS • NVIDIA A100 • JETSON NANO • LANGCHAIN • RAG • AGENTS • MCP • FastAPI • DOCKER • KUBERNETES • AWS • NVIDIA A100 • JETSON NANO • LANGCHAIN • RAG • AGENTS • MCP • FastAPI •</span>
+          <span className="font-mono text-[0.75rem] text-text-tertiary mx-4">DOCKER • KUBERNETES • AWS • NVIDIA A100 • JETSON NANO • LANGCHAIN • RAG • AGENTS • MCP • FastAPI • DOCKER • KUBERNETES • AWS • NVIDIA A100 • JETSON NANO • LANGCHAIN • RAG • AGENTS • MCP • FastAPI •</span>
         </div>
       </motion.div>
 

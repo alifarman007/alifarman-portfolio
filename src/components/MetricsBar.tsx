@@ -16,6 +16,7 @@ export default function MetricsBar() {
     { num: stats.teamSize, suffix: '', label: 'Team Size', sublabel: 'Engineers' },
     { num: stats.enterpriseClients, suffix: '', label: 'Enterprise', sublabel: 'Clients' },
     { num: stats.cameraFeeds, suffix: '', label: 'Camera', sublabel: 'Feeds at 30FPS' },
+    { num: stats.docsInRag / 1000, suffix: 'K+', label: 'Documents', sublabel: 'in production RAG' },
   ];
 
   return (
@@ -23,7 +24,7 @@ export default function MetricsBar() {
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
         <div
           ref={ref}
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-0 divide-y lg:divide-y-0 lg:divide-x divide-border-subtle"
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-0 divide-y lg:divide-y-0 lg:divide-x divide-border-subtle"
         >
           {metrics.map((metric, i) => (
             <div key={i} className="flex flex-col items-center justify-center text-center pt-8 lg:pt-0 first:pt-0">
