@@ -1,8 +1,10 @@
 import { useInView } from 'react-intersection-observer';
 import CountUp from 'react-countup';
+import { useReducedMotion } from 'framer-motion';
 import { stats } from '../data/stats';
 
 export default function MetricsBar() {
+  const reduceMotion = useReducedMotion();
   const { ref, inView } = useInView({
     triggerOnce: true,
     threshold: 0.5,
@@ -26,7 +28,9 @@ export default function MetricsBar() {
           {metrics.map((metric, i) => (
             <div key={i} className="flex flex-col items-center justify-center text-center pt-8 lg:pt-0 first:pt-0">
               <div className="font-display text-4xl md:text-5xl font-bold text-accent mb-2">
-                {inView ? (
+                {reduceMotion ? (
+                  metric.num
+                ) : inView ? (
                   <CountUp end={metric.num} duration={2.5} useEasing />
                 ) : (
                   '0'

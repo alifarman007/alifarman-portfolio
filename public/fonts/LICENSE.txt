@@ -1,0 +1,18 @@
+Font licensing
+==============
+
+Clash Display and Satoshi
+  Designed and published by the Indian Type Foundry via Fontshare
+  (https://www.fontshare.com). Distributed under the ITF Free Font
+  License (FFL), which permits use and self-hosting in personal and
+  commercial projects. Fonts may not be resold or redistributed on
+  their own. See https://www.fontshare.com/licenses/itf-ffl
+
+JetBrains Mono
+  Copyright (c) The JetBrains Mono Project Authors
+  (https://github.com/JetBrains/JetBrainsMono). Licensed under the
+  SIL Open Font License 1.1 (https://openfontlicense.org), which
+  permits self-hosting, bundling, and redistribution with software.
+
+The .woff2 files in this directory are unmodified web builds obtained
+from Fontshare's CDN and Google Fonts respectively.

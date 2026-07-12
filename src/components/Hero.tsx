@@ -3,6 +3,7 @@ import { ArrowDown, Download } from 'lucide-react';
 import { stats } from '../data/stats';
 import AIEngineerWorkbench from './hero/AIEngineerWorkbench';
 import AvailabilityChip from './AvailabilityChip';
+import Magnetic from './Magnetic';
 
 export default function Hero() {
   const nameFirst = "ALIF".split("");
@@ -85,22 +86,26 @@ export default function Hero() {
             transition={{ duration: 0.5, delay: 1.05, type: 'spring' }}
             className="flex flex-wrap gap-4"
           >
-            <a
-              href="#products"
-              className="h-12 px-8 rounded-full bg-accent text-accent-ink font-sans font-semibold flex items-center gap-2 hover:scale-[1.02] hover:shadow-glow-md transition-all duration-300"
-            >
-              <span className="w-2 h-2 rounded-full bg-accent-ink"></span>
-              Explore My Work
-            </a>
-            <a
-              href="/resume/Alif-Arman-AI-Engineer.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="h-12 px-8 rounded-full bg-transparent border border-accent text-accent font-sans font-medium flex items-center gap-2 hover:scale-[1.02] hover:bg-accent/10 transition-all duration-300"
-            >
-              <Download size={18} />
-              Download Resume
-            </a>
+            <Magnetic>
+              <a
+                href="#products"
+                className="h-12 px-8 rounded-full bg-accent text-accent-ink font-sans font-semibold flex items-center gap-2 hover:shadow-glow-md transition-all duration-300"
+              >
+                <span className="w-2 h-2 rounded-full bg-accent-ink"></span>
+                Explore My Work
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a
+                href="/resume/Alif-Arman-AI-Engineer.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-12 px-8 rounded-full bg-transparent border border-accent text-accent font-sans font-medium flex items-center gap-2 hover:bg-accent/10 transition-all duration-300"
+              >
+                <Download size={18} />
+                Download Resume
+              </a>
+            </Magnetic>
           </motion.div>
         </div>
 

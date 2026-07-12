@@ -1,17 +1,36 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
+import Magnetic from './Magnetic';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 40);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const ids = ['about', 'skills', 'products', 'experience', 'publications', 'blog', 'contact'];
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        }
+      },
+      { rootMargin: '-30% 0px -60% 0px' }
+    );
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
   }, []);
 
   const navLinks = [
@@ -39,23 +58,36 @@ export default function Navbar() {
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href.slice(1);
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className={`font-sans font-medium transition-colors relative group ${
+                    isActive ? 'text-accent' : 'text-text-secondary hover:text-text-primary'
+                  }`}
+                >
+                  {link.name}
+                  <span
+                    className={`absolute -bottom-1 h-[2px] bg-accent transition-all duration-300 ${
+                      isActive
+                        ? 'w-full left-0 shadow-glow-sm'
+                        : 'w-0 left-1/2 group-hover:w-full group-hover:left-0'
+                    }`}
+                  ></span>
+                </a>
+              );
+            })}
+            <Magnetic className="ml-4">
               <a
-                key={link.name}
-                href={link.href}
-                className="font-sans font-medium text-text-secondary hover:text-text-primary transition-colors relative group"
+                href="#contact"
+                className="px-5 py-2 rounded-full border border-accent text-accent font-sans font-medium hover:bg-accent hover:text-accent-ink transition-all duration-300 flex items-center gap-2"
               >
-                {link.name}
-                <span className="absolute -bottom-1 left-1/2 w-0 h-[2px] bg-accent transition-all duration-300 group-hover:w-full group-hover:left-0"></span>
+                <span className="w-2 h-2 rounded-full bg-accent"></span>
+                Contact
               </a>
-            ))}
-            <a
-              href="#contact"
-              className="ml-4 px-5 py-2 rounded-full border border-accent text-accent font-sans font-medium hover:bg-accent hover:text-accent-ink transition-all duration-300 flex items-center gap-2"
-            >
-              <span className="w-2 h-2 rounded-full bg-accent"></span>
-              Contact
-            </a>
+            </Magnetic>
           </nav>
 
           {/* Mobile Toggle */}
